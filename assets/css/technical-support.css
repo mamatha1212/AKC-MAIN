@@ -211,13 +211,20 @@ body {
 .ts-contact-widget .widget-email-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 30px;
-    color: rgba(255,255,255,0.8);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.ts-contact-widget .widget-email-row i {
+    flex-shrink: 0;
 }
 
 .ts-contact-widget .widget-email-row a {
     color: white;
+    white-space: nowrap;
 }
 
 .ts-contact-widget .btn-widget-submit {
@@ -417,6 +424,7 @@ body {
     margin-top: 0;
 }
 
+.ts-services-section .service-card,
 .service-card {
     background: white;
     border-radius: 10px;
@@ -425,6 +433,13 @@ body {
     box-shadow: 0 2px 12px rgba(0,0,0,0.04);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     text-align: left !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
 }
 
 .service-card:hover {
@@ -586,17 +601,21 @@ body {
 }
 
 .sc-icon {
-    width: 48px;
-    height: 48px;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    flex-shrink: 0 !important;
+    padding: 0 !important;
     background: #F0F9FF;
     color: #0284c7;
     border: 1px solid #bae6fd;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     font-size: 1.25rem;
-    margin-bottom: 16px;
+    margin: 0 0 16px 0 !important;
     transition: all 0.3s ease;
 }
 
@@ -1341,6 +1360,21 @@ body {
 
 /* Small phones — 480px */
 @media (max-width: 480px) {
+    .ts-contact-widget {
+        padding: 26px 20px;
+    }
+    .ts-contact-widget .widget-phone {
+        font-size: 1.45rem;
+    }
+    .ts-contact-widget .widget-email-row {
+        font-size: 13px;
+        gap: 8px;
+        white-space: nowrap;
+    }
+    .ts-contact-widget .btn-widget-submit {
+        padding: 13px 16px;
+        font-size: 0.92rem;
+    }
     .ts-hero-title {
         font-size: 1.65rem;
     }

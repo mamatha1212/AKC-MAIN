@@ -491,16 +491,14 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
 
                 <div class="service-card inspection-card card-span-2 reveal-child">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-                        <div style="display: flex; align-items: center; gap: 14px;">
-                            <div class="sc-icon" style="margin-bottom: 0;">
-                                <i class="fa-solid fa-wheat-awn"></i>
-                            </div>
-                            <h3 style="margin-bottom: 0;">04. Food Product Industry</h3>
-                        </div>
+                    <div class="sc-icon">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="margin: 0;">04. Food Product Industry</h3>
                         <span style="font-size: 0.78rem; font-weight: 700; color: #0a58ca; background: #eff6ff; padding: 4px 12px; border-radius: 20px; border: 1px solid #dbeafe;">7 Sub-Sectors Covered</span>
                     </div>
-                    <div class="food-two-col-grid">
+                    <div class="food-two-col-grid" style="width: 100%;">
                         <ul class="inspection-list">
                             <li><i class="fa-solid fa-circle-check"></i><span>Food Processing</span></li>
                             <li><i class="fa-solid fa-circle-check"></i><span>Milk and Milk Products (Dairy Unit)</span></li>
@@ -595,17 +593,17 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                     </h2>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; align-items: start;">
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; align-items: stretch;">
 
                     <!-- Left Column: Management System Standards -->
                     <div class="akc-mgt-card reveal-left"
-                        style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                        style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; height: 100%;">
                         <div style="background: #0d47a1; color: white; padding: 12px 20px; text-align: center;">
                             <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: white;">Our Management
                                 System Standards</h3>
                         </div>
 
-                        <div style="padding: 15px 20px;">
+                        <div style="padding: 15px 20px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px;">
                                 <?php foreach ($managementStandards as $std): ?>
                                     <div style="position: relative; width: 100%; height: 36px; transition: transform 0.2s ease; cursor: default;"
@@ -629,7 +627,7 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <!-- Right Column: Academic Accreditation -->
                     <div class="akc-acad-card reveal-right"
-                        style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                        style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; height: 100%;">
                         <div class="card-header"
                             style="background: #0284c7; color: #ffffff; padding: 12px 20px; text-align: center;">
                             <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: #ffffff;">Academic
@@ -640,7 +638,7 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                             Supporting institutions for quality education, research and academic excellence
                         </div>
 
-                        <div style="padding: 20px;">
+                        <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
                             <div class="akc-acad-grid"
                                 style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                                 <?php foreach ($academicAccreditations as $acc): ?>

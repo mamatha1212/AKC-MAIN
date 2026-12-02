@@ -76,6 +76,54 @@ ul {
     .banner-content h1 {
         font-size: 32px !important;
     }
+
+    h1,
+    .heading-xl {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    h2,
+    .section-heading {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    h3,
+    .sub-heading {
+        font-size: 19px;
+        line-height: 1.3;
+    }
+
+    p,
+    .text-large,
+    .text-regular {
+        font-size: 14.5px;
+        line-height: 1.65;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    h1,
+    .heading-xl {
+        font-size: 27px;
+    }
+
+    h2,
+    .section-heading {
+        font-size: 22px;
+    }
+
+    h3,
+    .sub-heading {
+        font-size: 17.5px;
+    }
+
+    p,
+    .text-large,
+    .text-regular {
+        font-size: 14px;
+    }
 }
 .card-content {
     transition: transform 0.4s ease;

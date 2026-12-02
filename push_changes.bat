@@ -8,7 +8,7 @@ echo ========================================================
 echo.
 
 git add -A
-git commit -m "Fix report file upload persistence on Vercel by storing in DB and serving via download_report.php"
+git commit -m "Add Applied Research page, mobile typography, and Advisory Services card alignment fixes"
 git push -u akc-main main --force
 
 echo.

@@ -391,7 +391,7 @@
 
                         <li><a href="advisory-service.php">Advisory Services</a></li>
                         <li><a href="training-courses.php">Academic &amp; Upskilling</a></li>
-                        <li><a href="#">Applied Research</a></li>
+                        <li><a href="applied-research.php">Applied Research</a></li>
                         <!-- <li><a href="sustainability.php">Sustainability</a></li> (Hidden for now) -->
                         <li><a href="contact-us.php">Contact Us</a></li>
                     </ul>
@@ -469,7 +469,7 @@
 
                 <li><a href="advisory-service.php">Advisory Services</a></li>
                 <li><a href="training-courses.php">Academic &amp; Upskilling</a></li>
-                <li><a href="#">Applied Research</a></li>
+                <li><a href="applied-research.php">Applied Research</a></li>
                 <!-- <li><a href="sustainability.php">Sustainability</a></li> (Hidden for now) -->
                 <li><a href="contact-us.php">Contact Us</a></li>
             </ul>

@@ -58,6 +58,7 @@
                     <li><a href="testing-and-certification.php">Testing & Analysis</a></li>
                     <li><a href="advisory-service.php">Advisory Services</a></li>
                     <li><a href="training-courses.php">Education & Training</a></li>
+                    <li><a href="applied-research.php">Applied Research</a></li>
                 </ul>
             </div>
 

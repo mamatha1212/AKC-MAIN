@@ -1,7 +1,7 @@
 /* Banner Section */
 .hero-banner {
     position: relative;
-    background: #0d47a1;
+    background: #2B7EC0;
     height: 550px;
     display: flex;
     align-items: center;
@@ -123,7 +123,7 @@
 
 .btn-primary:hover {
     background: white;
-    color: #0d47a1;
+    color: #2B7EC0;
 }
 
 .btn-secondary {
@@ -141,7 +141,7 @@
 
 .btn-secondary:hover {
     background: white;
-    color: #0d47a1;
+    color: #2B7EC0;
 }
 
 .trust-bar {

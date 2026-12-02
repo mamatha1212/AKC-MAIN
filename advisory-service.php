@@ -431,9 +431,9 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
                 </div>
 
-                <div class="cad-logo-card reveal-child">
-                    <div class="cad-logo-img-wrap">
-                        <img src="assets/images/Logos for website/Logos for website71.png" alt="LS-DYNA" loading="lazy">
+                <div class="cad-logo-card reveal-child" style="overflow: hidden;">
+                    <div class="cad-logo-img-wrap" style="overflow: hidden;">
+                        <img src="assets/images/Logos for website/Logos for website71.png" alt="LS-DYNA" loading="lazy" style="transform: scale(2.2); transform-origin: center;">
                     </div>
                 </div>
             </div>

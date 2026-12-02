@@ -1,9 +1,9 @@
 /* qc-analysis.css */
 :root {
-    --primary-blue: #0056b3;
-    --deep-blue: #1e1e1e;
-    --accent-red: #E11D48;
-    --text-main: #1e1e1e;
+    --primary-blue: #2B7EC0;
+    --deep-blue: #373435;
+    --accent-red: #CF3438;
+    --text-main: #373435;
     --text-muted: #555555;
     --bg-light: #F8FAFC;
 }
@@ -506,11 +506,15 @@ body {
 }
 
 .cta-left .qc-subtitle {
-    color: #38BDF8;
+    color: #ffffff !important;
+}
+
+.cta-left .qc-subtitle .dot {
+    background-color: #ffffff !important;
 }
 
 .cta-left .qc-subtitle .line {
-    background-color: #38BDF8;
+    background-color: #ffffff !important;
 }
 
 .cta-left h2 {

@@ -8,7 +8,7 @@ echo ========================================================
 echo.
 
 git add -A
-git commit -m "Add Applied Research page, mobile typography, and Advisory Services card alignment fixes"
+git commit -m "Merge Jai 60-30-10 UI, color, font, and WCAG readability updates with latest AKC features"
 git push -u akc-main main --force
 
 echo.

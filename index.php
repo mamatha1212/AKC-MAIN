@@ -55,8 +55,8 @@ include 'includes/header.php';
                 <div class="hero-cta-wrapper" style="width: 295px; max-width: 100%; display: block;">
                     <div class="hero-actions" style="margin-bottom: 22px; width: 100%; display: block;">
                         <a href="testing-and-certification.php" class="btn-primary"
-                            style="display: block !important; width: 100% !important; text-align: center !important; box-sizing: border-box !important; padding: 14px 15px !important; white-space: nowrap !important;">Explore
-                            Our Testing Services</a>
+                            style="display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important; width: 100% !important; text-align: center !important; box-sizing: border-box !important; padding: 14px 18px !important; white-space: nowrap !important; background: #ffffff !important; color: #2B7EC0 !important; border: 2px solid #ffffff !important; font-weight: 600 !important; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;">Explore
+                            Our Testing Services <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
 
                     <div class="trust-bar"
@@ -139,10 +139,10 @@ include 'includes/header.php';
             justify-content: center !important;
             gap: 8px !important;
             font-size: 14px !important;
-            font-weight: 400 !important;
+            font-weight: 600 !important;
             letter-spacing: 1.5px !important;
             text-transform: uppercase !important;
-            color: rgba(0, 0, 0, 0.6) !important;
+            color: #CF3438 !important;
             margin-top: 0 !important;
             margin-bottom: 8px !important;
             line-height: 1.2 !important;
@@ -151,27 +151,27 @@ include 'includes/header.php';
         .universal-section-label::before {
             content: "" !important;
             display: inline-block !important;
-            width: 12px !important;
+            width: 18px !important;
             height: 0 !important;
-            border-top: 2px dashed #ff3b3b !important;
+            border-top: 2px solid #CF3438 !important;
             flex-shrink: 0 !important;
         }
 
         .universal-section-label.dark,
         .universal-section-label.on-dark {
-            color: rgba(255, 255, 255, 0.6) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
         }
 
         .universal-section-label.dark::before,
         .universal-section-label.on-dark::before {
-            border-top: 2px dashed #ff3b3b !important;
+            border-top: 2px solid #CF3438 !important;
         }
 
         /* Universal Section Heading Style */
         .universal-section-heading {
             font-size: 32px !important;
             font-weight: 600 !important;
-            color: #081D33;
+            color: #373435;
             line-height: 1.25 !important;
             letter-spacing: normal !important;
             text-transform: none !important;
@@ -332,7 +332,7 @@ include 'includes/header.php';
                     AKC-PTARC aims to evolve from an advanced R&D and testing laboratory into an internationally recognized
                     Institute and global centre of excellence in polymer, packaging, and material science.</p>
                 <a href="about.php" class="btn-primary"
-                    style="background: #0d47a1; color: white; padding: 16px 40px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: 500; font-size: 16px;">Learn
+                    style="background: #2B7EC0; color: white; padding: 16px 40px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: 500; font-size: 16px; border: none; box-shadow: 0 4px 14px rgba(43, 126, 192, 0.35);">Learn
                     More About Us</a>
             </div>
         </div>
@@ -458,7 +458,7 @@ include 'includes/header.php';
                 style="background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 40px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-bottom: 4px solid var(--primary-blue); transition: transform 0.3s ease;"
                 onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div
-                    style="width: 65px; height: 65px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,86,179,0.3);">
+                    style="width: 65px; height: 65px; background: white; color: #CF3438; border: 2px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
                     <i class="fa-solid fa-flask-vial"></i>
                 </div>
                 <h3 style="font-size: 36px; color: var(--primary-blue); margin-bottom: 5px; font-weight: 600;"><span
@@ -475,7 +475,7 @@ include 'includes/header.php';
                 style="background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 40px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-bottom: 4px solid var(--primary-blue); transition: transform 0.3s ease;"
                 onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div
-                    style="width: 65px; height: 65px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,86,179,0.3);">
+                    style="width: 65px; height: 65px; background: white; color: #CF3438; border: 2px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
                     <i class="fa-solid fa-gear"></i>
                 </div>
                 <h3 style="font-size: 36px; color: var(--primary-blue); margin-bottom: 5px; font-weight: 600;"><span
@@ -492,7 +492,7 @@ include 'includes/header.php';
                 style="background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 40px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-bottom: 4px solid var(--primary-blue); transition: transform 0.3s ease;"
                 onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div
-                    style="width: 65px; height: 65px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,86,179,0.3);">
+                    style="width: 65px; height: 65px; background: white; color: #CF3438; border: 2px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
                     <i class="fa-solid fa-leaf"></i>
                 </div>
                 <h3 style="font-size: 36px; color: var(--primary-blue); margin-bottom: 5px; font-weight: 600;"><span
@@ -509,7 +509,7 @@ include 'includes/header.php';
                 style="background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 40px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-bottom: 4px solid var(--primary-blue); transition: transform 0.3s ease;"
                 onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
                 <div
-                    style="width: 65px; height: 65px; background: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,86,179,0.3);">
+                    style="width: 65px; height: 65px; background: white; color: #CF3438; border: 2px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
                     <i class="fa-solid fa-bolt"></i>
                 </div>
                 <h3 style="font-size: 36px; color: var(--primary-blue); margin-bottom: 5px; font-weight: 600;"><span

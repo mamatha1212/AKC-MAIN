@@ -1,9 +1,9 @@
 /* technological-support.css */
 :root {
-    --primary-blue: #0A58CA;
-    --deep-blue: #081D33;
-    --accent-red: #E11D48;
-    --text-main: #081D33;
+    --primary-blue: #2B7EC0;
+    --deep-blue: #373435;
+    --accent-red: #CF3438;
+    --text-main: #373435;
     --text-muted: #64748B;
     --bg-light: #F8FAFC;
 }
@@ -620,7 +620,8 @@ body {
 }
 
 .service-card:hover .sc-icon {
-    background: #0284c7;
+    background: #CF3438;
+    border-color: #CF3438;
     color: #ffffff;
 }
 

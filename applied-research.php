@@ -11,10 +11,11 @@ include 'includes/header.php';
 
 <style>
     :root {
-        --primary-blue: #0A58CA;
-        --deep-blue: #081D33;
-        --accent-red: #E11D48;
-        --text-main: #081D33;
+        --primary-blue: #2B7EC0;
+        --primary-blue-hover: #2369A1;
+        --deep-blue: #373435;
+        --accent-red: #CF3438;
+        --text-main: #373435;
         --text-muted: #64748B;
         --bg-light: #F8FAFC;
     }

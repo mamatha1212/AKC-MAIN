@@ -282,24 +282,24 @@ include 'includes/header.php';
             <div class="reveal-group"
                 style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
                 <div class="reveal-child"
-                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-blue); text-align: center;">
-                    <h3 style="color: var(--primary-blue); margin-bottom: 15px; font-size: 1.3rem;">Industrial Need</h3>
+                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #CF3438; text-align: center;">
+                    <h3 style="color: #CF3438; margin-bottom: 15px; font-size: 1.3rem;">Industrial Need</h3>
                     <p style="font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 auto;">Quality
                         testing and
                         certification, advanced material characterisation, and import substitution support for polymer
                         and packaging manufacturers.</p>
                 </div>
                 <div class="reveal-child"
-                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-blue); text-align: center;">
-                    <h3 style="color: var(--primary-blue); margin-bottom: 15px; font-size: 1.3rem;">Academic Need</h3>
+                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #CF3438; text-align: center;">
+                    <h3 style="color: #CF3438; margin-bottom: 15px; font-size: 1.3rem;">Academic Need</h3>
                     <p style="font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 auto;">Research
                         infrastructure,
                         industry-oriented R&D facilities, and collaborative platforms for universities and research
                         institutions.</p>
                 </div>
                 <div class="reveal-child"
-                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-blue); text-align: center;">
-                    <h3 style="color: var(--primary-blue); margin-bottom: 15px; font-size: 1.3rem;">Industry-Academic
+                    style="background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #CF3438; text-align: center;">
+                    <h3 style="color: #CF3438; margin-bottom: 15px; font-size: 1.3rem;">Industry-Academic
                         Interface</h3>
                     <p style="font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 0 auto;">A shared
                         platform for joint
@@ -943,7 +943,7 @@ include 'includes/header.php';
     </section>
 
     <!-- Our Testing Process Section -->
-    <section class="testing-process" style="background: var(--dark-blue); padding: 100px 0;">
+    <section class="testing-process" style="padding: 100px 0;">
         <div class="container">
             <div class="section-header center reveal">
                 <div class="section-badge center" style="color: #ffffff;">
@@ -965,7 +965,7 @@ include 'includes/header.php';
                         timelines, and any special conditions.</p>
                 </div>
                 <div class="timeline-center">
-                    <div class="timeline-icon"><i class="fa-solid fa-microscope" style="color: #60A5FA;"></i></div>
+                    <div class="timeline-icon"><i class="fa-solid fa-microscope"></i></div>
                 </div>
                 <div class="process-step reveal-child">
                     <div class="step-badge">2</div>
@@ -982,7 +982,7 @@ include 'includes/header.php';
                         under strict quality-controlled conditions.</p>
                 </div>
                 <div class="timeline-center">
-                    <div class="timeline-icon"><i class="fa-solid fa-clipboard-list" style="color: #94A3B8;"></i></div>
+                    <div class="timeline-icon"><i class="fa-solid fa-clipboard-list"></i></div>
                 </div>
                 <div class="process-step reveal-child">
                     <div class="step-badge">4</div>
@@ -999,7 +999,7 @@ include 'includes/header.php';
                         highest standards of accuracy.</p>
                 </div>
                 <div class="timeline-center">
-                    <div class="timeline-icon"><i class="fa-solid fa-circle-check" style="color: #10B981;"></i></div>
+                    <div class="timeline-icon"><i class="fa-solid fa-circle-check"></i></div>
                 </div>
                 <div class="process-step reveal-child">
                     <div class="step-badge">6</div>
@@ -1097,43 +1097,43 @@ include 'includes/header.php';
                 style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 20px; max-width: 1050px; margin: 0 auto;">
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-award" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-award" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">NABL Accreditation – ISO/IEC
                         17025:2017</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-check-double" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-check-double" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">ISO 9001 Quality Management System</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-seedling" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-seedling" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">ISO 14001 Environmental Management System</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-shield-heart" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-shield-heart" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">ISO 45001 Occupational Health &amp; Safety</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-graduation-cap" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">ISO 21001 Educational Organizations Management</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-shield-halved" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">GMP Certified Laboratory Practices</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-leaf" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-leaf" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">OECD GLP Compliance</span>
                 </div>
                 <div class="reveal-child"
                     style="background: var(--white); padding: 18px 28px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.25s ease, box-shadow 0.25s ease;">
-                    <i class="fa-solid fa-globe" style="color: var(--primary-blue); font-size: 1.4rem;"></i>
+                    <i class="fa-solid fa-globe" style="color: #CF3438; font-size: 1.4rem;"></i>
                     <span style="font-weight: 700; color: var(--dark-blue);">ILAC-MRA Member</span>
                 </div>
             </div>

@@ -126,7 +126,7 @@
         }
 
         .main-menu>li>a:hover {
-            color: #2563eb !important;
+            color: #2B7EC0 !important;
         }
 
         /* HEADER ACTIONS & MEMBER LOGIN */
@@ -154,8 +154,8 @@
 
         .member-login:hover {
             background: #f8fafc !important;
-            border-color: #2563eb !important;
-            color: #2563eb !important;
+            border-color: #2B7EC0 !important;
+            color: #2B7EC0 !important;
         }
 
         .member-login i {
@@ -237,14 +237,14 @@
 
         .main-menu .submenu li a:hover {
             background: #f8fafc !important;
-            color: #2563eb !important;
+            color: #2B7EC0 !important;
             padding-left: 24px !important;
         }
 
         .main-menu .submenu li a i {
             width: 18px !important;
             text-align: center !important;
-            color: #2563eb !important;
+            color: #2B7EC0 !important;
             font-size: 14px !important;
             flex-shrink: 0 !important;
         }
@@ -521,7 +521,7 @@
 
                 link.addEventListener("click", function (e) {
 
-                    if (window.innerWidth <= 991) {
+                    if (window.innerWidth <= 1200) {
 
                         e.preventDefault();
 

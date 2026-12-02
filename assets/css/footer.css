@@ -1,9 +1,8 @@
 /* Footer Main */
 .site-footer {
-    background-color: #111e2b;
-    /* Dark navy blue */
-    color: #e5e7eb;
-    /* Brighter gray for better readability */
+    background-color: #373435;
+    border-top: 3px solid #2B7EC0;
+    color: #ffffff;
     padding: 60px 0 30px 0;
     font-family: 'Montserrat', sans-serif;
 }
@@ -50,7 +49,7 @@
 .badge span {
     width: 6px;
     height: 6px;
-    background: #3b82f6;
+    background: #2B7EC0;
     border-radius: 50%;
 }
 
@@ -95,7 +94,7 @@
 
 .newsletter-form button {
     padding: 12px 25px;
-    background: #1e88e5;
+    background: #2B7EC0;
     color: white;
     border: none;
     border-radius: 0 8px 8px 0;
@@ -195,17 +194,28 @@
     flex-shrink: 0;
 }
 
+.footer-top p,
+.footer-info p,
+.contact-text h5,
+.contact-text p,
+.footer-bottom p,
+.footer-links a,
+.site-footer h4,
+.site-footer ul li a {
+    color: #ffffff !important;
+}
+
 .contact-text h5 {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    color: #9ca3af;
+    color: #ffffff;
     margin-bottom: 5px;
 }
 
 .contact-text p {
     font-size: 14px;
-    color: #cbd5e1;
+    color: #ffffff;
     margin: 0;
 }
 

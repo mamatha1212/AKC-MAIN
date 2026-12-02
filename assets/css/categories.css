@@ -22,7 +22,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #1e88e5;
+    color: #2B7EC0;
     margin-top: 0;
     margin-bottom: 8px;
 }
@@ -32,13 +32,13 @@
     font-weight: 600;
     line-height: 1.25;
     text-transform: none;
-    color: #081D33;
+    color: #373435;
     margin-top: 0;
     margin-bottom: 8px;
 }
 
 .section-header h2 span {
-    color: #1e88e5;
+    color: #2B7EC0;
 }
 
 /* Tabs Navigation */
@@ -67,14 +67,14 @@
 
 .tab-btn i {
     font-size: 16px;
-    color: #1e88e5;
+    color: #CF3438;
 }
 
 .tab-btn.active {
-    background: #1e88e5;
+    background: #2B7EC0;
     color: white;
-    border-color: #1e88e5;
-    box-shadow: 0 5px 15px rgba(30, 136, 229, 0.3);
+    border-color: #2B7EC0;
+    box-shadow: 0 5px 15px rgba(43, 126, 192, 0.3);
 }
 
 .tab-btn.active i {

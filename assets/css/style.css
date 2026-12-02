@@ -1,11 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --primary-blue: #0056b3;
-    --text-dark: #1e1e1e;
+    --primary-blue: #2B7EC0;
+    --primary-blue-hover: #2369A1;
+    --accent-red: #CF3438;
+    --brand-charcoal: #373435;
+    --text-dark: #373435;
     --text-gray: #555555;
     --white: #ffffff;
-    --bg-light: #f8f9fa;
+    --bg-light: #F8FAFC;
     --border-color: #e0e0e0;
 }
 
@@ -275,5 +278,38 @@ ul {
 
 .akc-acad-card .icon,
 .akc-acad-card .icon i {
-    color: #0284c7 !important;
+    color: #2B7EC0 !important;
+}
+
+/* Global Banner & CTA Readability Rules (60-30-10 Contrast Enforcement) */
+.pr-cta .pr-section-label,
+.pr-cta .pr-label-line,
+.tc-bottom-cta .pr-section-label,
+.tc-bottom-cta .pr-label-line,
+.ts-final-cta .ts-subtitle,
+.ts-final-cta .ts-subtitle .line,
+.ts-final-cta .ts-subtitle .dot,
+.qc-footer-cta .qc-subtitle,
+.chemical-cta-section .chemical-subtitle,
+.support-banner .support-label,
+.training-banner .training-label,
+.hero-banner .hero-subtitle,
+.ts-hero-section .ts-subtitle,
+.ts-hero-section .ts-subtitle .dot,
+.ts-hero-section .ts-subtitle .line,
+.pr-hero .pr-section-label,
+.cta .section-subtitle,
+.pr-cta .pr-blue,
+.pr-cta-title .pr-blue,
+.tc-bottom-cta .pr-blue {
+    color: #ffffff !important;
+}
+
+.ts-hero-section .ts-subtitle .dot,
+.ts-hero-section .ts-subtitle .line,
+.ts-final-cta .ts-subtitle .dot,
+.ts-final-cta .ts-subtitle .line,
+.pr-cta .pr-label-line,
+.tc-bottom-cta .pr-label-line {
+    background-color: #ffffff !important;
 }

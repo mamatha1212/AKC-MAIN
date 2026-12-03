@@ -1049,7 +1049,7 @@ include 'includes/header.php';
                             $baseName = $repCatFolder . ' - ' . $cand;
                             $fsPdf = __DIR__ . '/assets/standards/' . $repCatFolder . '/' . $baseName . '.pdf';
                             $fsDocx = __DIR__ . '/assets/standards/' . $repCatFolder . '/' . $baseName . '.docx';
-                            if (file_exists($fsPdf)) {
+                            if (file_exists($fsPdf) || (!file_exists($fsDocx) && !empty($currentRepStandards) && in_array($cand, $currentRepStandards, true))) {
                                 $repPdfHref = 'assets/standards/' . rawurlencode($repCatFolder) . '/' . rawurlencode($baseName . '.pdf');
                                 break;
                             } elseif (file_exists($fsDocx)) {

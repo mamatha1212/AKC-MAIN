@@ -307,7 +307,7 @@ include 'includes/header.php';
         <!-- 3. Nayak Sir (Photo Left, Text Right) -->
         <div class="leader-row reveal-group">
             <div class="leader-photo reveal-left">
-                <img src="assets/images/mr_nayak.jpeg?v=2"
+                <img src="assets/images/nayak.jpeg"
                     onerror="this.src='https://ui-avatars.com/api/?name=S.K.+Nayak&background=0D47A1&color=fff&size=400'"
                     alt="Dr. S.K. Nayak">
             </div>

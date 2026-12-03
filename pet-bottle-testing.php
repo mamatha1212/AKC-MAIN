@@ -299,8 +299,8 @@
 ============================== -->
 <section class="pr-tests-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span> LABORATORY TESTS</div>
-        <h2 class="pr-section-title">Available <span class="pr-blue-italic">Tests</span></h2>
+        <div class="pr-section-label"><span class="pr-label-line"></span> PRODUCT TEST</div>
+        <h2 class="pr-section-title">Representative <span class="pr-blue-italic">Products</span></h2>
         <p class="pr-tests-desc">Comprehensive test portfolio covering chemical, mechanical, and compliance verification
             for plastic and polymer materials.</p>
 

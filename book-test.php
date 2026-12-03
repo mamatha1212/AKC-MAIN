@@ -497,20 +497,7 @@ if ($matchedProductValue && $matchedDisciplineValue) {
                         <input type="hidden" name="popup" value="<?php echo $isPopup ? '1' : '0'; ?>">
                         <div class="form-section-title">TEST INFORMATION</div>
 
-                        <div class="form-group">
-                            <label>Discipline Category <span>*</span></label>
-                            <select class="form-control" name="discipline" id="discipline_select" required>
-                                <option value="">Select the Discipline Category</option>
-                                <?php foreach ($disciplines as $disc):
-                                    $val = $disc['slug'] ?? (string) $disc['id'];
-                                    $isSel = ($matchedDisciplineValue !== '' && $matchedDisciplineValue === $val);
-                                    ?>
-                                    <option value="<?php echo htmlspecialchars($val); ?>" <?php echo $isSel ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($disc['name']); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
+                        <input type="hidden" name="discipline" id="discipline_select" value="<?php echo htmlspecialchars($matchedDisciplineValue); ?>">
 
                         <div class="form-group">
                             <label>Product <span>*</span></label>

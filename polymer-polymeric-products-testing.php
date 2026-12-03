@@ -202,8 +202,8 @@ include 'includes/header.php';
 ============================== -->
 <section class="pr-tests-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span>— Laboratory Tests</div>
-        <h2 class="pr-section-title">Available <span class="pr-blue-italic">Tests</span></h2>
+        <div class="pr-section-label"><span class="pr-label-line"></span>— Product Test</div>
+        <h2 class="pr-section-title">Representative <span class="pr-blue-italic">Products</span></h2>
         <p class="pr-tests-desc">Our accredited test portfolio covers chemical, mechanical, and compliance verification
             for plastic and polymeric materials. Each test is performed by certified scientists using calibrated
             instrumentation, with results delivered in NABL-formatted reports.</p>

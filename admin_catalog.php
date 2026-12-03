@@ -132,6 +132,110 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
+    // 8. Add Representative Product
+    elseif (isset($_POST['add_rep_product'])) {
+        $product_id = (int)($_POST['product_id'] ?? 0);
+        $rep_name = trim($_POST['rep_name'] ?? '');
+        $rep_desc = trim($_POST['rep_description'] ?? '');
+        $rep_std = trim($_POST['rep_standards'] ?? '');
+        if ($rep_std === '') $rep_std = 'ISO / ASTM / IS';
+
+        $uploadedPdfPath = null;
+        if (isset($_FILES['standard_pdf']) && $_FILES['standard_pdf']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['standard_pdf']['name'], PATHINFO_EXTENSION));
+            if ($ext === 'pdf') {
+                $uploadDir = __DIR__ . '/assets/standards/uploads/';
+                if (!file_exists($uploadDir)) @mkdir($uploadDir, 0777, true);
+                $fileName = uniqid('std_') . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $_FILES['standard_pdf']['name']);
+                $destPath = $uploadDir . $fileName;
+                if (@move_uploaded_file($_FILES['standard_pdf']['tmp_name'], $destPath)) {
+                    $uploadedPdfPath = 'assets/standards/uploads/' . $fileName;
+                } else {
+                    $raw = @file_get_contents($_FILES['standard_pdf']['tmp_name']);
+                    if ($raw !== false) {
+                        $uploadedPdfPath = 'data:application/pdf;base64,' . base64_encode($raw);
+                    }
+                }
+            } else {
+                $message = "Only PDF files are allowed for Standards PDF.";
+                $messageType = 'error';
+            }
+        }
+
+        if ($messageType !== 'error' && $product_id > 0 && $rep_name !== '') {
+            $maxOrderStmt = $conn->prepare("SELECT COALESCE(MAX(sort_order), 0) + 1 FROM representative_products WHERE product_id = ?");
+            $maxOrderStmt->execute([$product_id]);
+            $nextOrder = (int)$maxOrderStmt->fetchColumn();
+
+            $stmt = $conn->prepare("INSERT INTO representative_products (product_id, name, description, standards, standard_pdf, sort_order) VALUES (?, ?, ?, ?, ?, ?)");
+            if ($stmt->execute([$product_id, $rep_name, $rep_desc, $rep_std, $uploadedPdfPath, $nextOrder])) {
+                $message = "Representative product added successfully!";
+            }
+        } elseif ($messageType !== 'error') {
+            $message = "Product Sector and Representative Product Name are required.";
+            $messageType = 'error';
+        }
+    }
+    // 9. Update Representative Product
+    elseif (isset($_POST['update_rep_product'])) {
+        $rep_id = (int)($_POST['rep_id'] ?? 0);
+        $product_id = (int)($_POST['product_id'] ?? 0);
+        $rep_name = trim($_POST['rep_name'] ?? '');
+        $rep_desc = trim($_POST['rep_description'] ?? '');
+        $rep_std = trim($_POST['rep_standards'] ?? '');
+        if ($rep_std === '') $rep_std = 'ISO / ASTM / IS';
+
+        $uploadedPdfPath = null;
+        $hasNewPdf = false;
+        if (isset($_FILES['standard_pdf']) && $_FILES['standard_pdf']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['standard_pdf']['name'], PATHINFO_EXTENSION));
+            if ($ext === 'pdf') {
+                $uploadDir = __DIR__ . '/assets/standards/uploads/';
+                if (!file_exists($uploadDir)) @mkdir($uploadDir, 0777, true);
+                $fileName = uniqid('std_') . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $_FILES['standard_pdf']['name']);
+                $destPath = $uploadDir . $fileName;
+                if (@move_uploaded_file($_FILES['standard_pdf']['tmp_name'], $destPath)) {
+                    $uploadedPdfPath = 'assets/standards/uploads/' . $fileName;
+                    $hasNewPdf = true;
+                } else {
+                    $raw = @file_get_contents($_FILES['standard_pdf']['tmp_name']);
+                    if ($raw !== false) {
+                        $uploadedPdfPath = 'data:application/pdf;base64,' . base64_encode($raw);
+                        $hasNewPdf = true;
+                    }
+                }
+            } else {
+                $message = "Only PDF files are allowed for Standards PDF.";
+                $messageType = 'error';
+            }
+        }
+
+        if ($messageType !== 'error' && $rep_id > 0 && $product_id > 0 && $rep_name !== '') {
+            if ($hasNewPdf) {
+                $stmt = $conn->prepare("UPDATE representative_products SET product_id = ?, name = ?, description = ?, standards = ?, standard_pdf = ? WHERE id = ?");
+                $ok = $stmt->execute([$product_id, $rep_name, $rep_desc, $rep_std, $uploadedPdfPath, $rep_id]);
+            } else {
+                $stmt = $conn->prepare("UPDATE representative_products SET product_id = ?, name = ?, description = ?, standards = ? WHERE id = ?");
+                $ok = $stmt->execute([$product_id, $rep_name, $rep_desc, $rep_std, $rep_id]);
+            }
+            if ($ok) {
+                $message = "Representative product updated successfully!";
+            }
+        } elseif ($messageType !== 'error') {
+            $message = "Invalid representative product details.";
+            $messageType = 'error';
+        }
+    }
+    // 10. Delete Representative Product
+    elseif (isset($_POST['delete_rep_product'])) {
+        $rep_id = (int)($_POST['rep_id'] ?? 0);
+        if ($rep_id > 0) {
+            $stmt = $conn->prepare("DELETE FROM representative_products WHERE id = ?");
+            if ($stmt->execute([$rep_id])) {
+                $message = "Representative product deleted successfully!";
+            }
+        }
+    }
 }
 
 // Fetch Catalog Data
@@ -172,6 +276,19 @@ $totalCategories = count($disciplines);
 $totalProducts = count($products);
 $totalTestsCount = count($allTests);
 $totalMappingsCount = count($mappings);
+
+$allRepProducts = [];
+try {
+    $allRepProducts = $conn->query("
+        SELECT rp.*, p.name as product_name
+        FROM representative_products rp
+        JOIN products p ON rp.product_id = p.id
+        ORDER BY p.sort_order ASC, p.name ASC, rp.sort_order ASC, rp.id ASC
+    ")->fetchAll(PDO::FETCH_ASSOC);
+} catch (Throwable $e) {
+    $allRepProducts = [];
+}
+$totalRepProductsCount = count($allRepProducts);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -709,39 +826,168 @@ $totalMappingsCount = count($mappings);
                 <!-- Premium Hero Section -->
                 <div class="catalog-hero-bar">
                     <div class="hero-title-group">
-                        <h2><i class="fa-solid fa-layer-group"></i> Catalog &amp; Testing Mappings</h2>
-                        <p>Central directory of scientific tests, accreditations, and industry product sector mappings</p>
+                        <h2><i class="fa-solid fa-layer-group"></i> Representative Products &amp; Catalog</h2>
+                        <p>Manage product sectors and representative product cards displayed on your website</p>
                     </div>
                     <div class="hero-stat-pills">
-                        <div class="hero-stat-pill" onclick="switchCatalogTab('tab-tests')">
-                            <div class="hero-stat-num"><?php echo $totalTestsCount; ?></div>
-                            <div class="hero-stat-lbl">Master Tests</div>
+                        <div class="hero-stat-pill">
+                            <div class="hero-stat-num"><?php echo $totalProducts; ?></div>
+                            <div class="hero-stat-lbl">Product Sectors</div>
                         </div>
-                        <div class="hero-stat-pill" onclick="switchCatalogTab('tab-mappings')">
-                            <div class="hero-stat-num"><?php echo $totalMappingsCount; ?></div>
-                            <div class="hero-stat-lbl">Mapped Tests</div>
+                        <div class="hero-stat-pill" onclick="switchCatalogTab('tab-rep-products')">
+                            <div class="hero-stat-num"><?php echo $totalRepProductsCount; ?></div>
+                            <div class="hero-stat-lbl">Representative Products</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Modern Segmented Tab Navigation -->
                 <div class="catalog-tabs-bar">
-                    <button class="catalog-tab-btn active" id="btn-tab-tests" onclick="switchCatalogTab('tab-tests')">
-                        <i class="fa-solid fa-flask" style="color: #10b981;"></i> 
-                        Tests Directory
-                        <span class="tab-count"><?php echo $totalTestsCount; ?></span>
-                    </button>
-                    <button class="catalog-tab-btn" id="btn-tab-mappings" onclick="switchCatalogTab('tab-mappings')">
-                        <i class="fa-solid fa-link" style="color: #f59e0b;"></i> 
-                        Test Mappings
-                        <span class="tab-count"><?php echo $totalMappingsCount; ?></span>
+                    <button class="catalog-tab-btn active" id="btn-tab-rep-products" onclick="switchCatalogTab('tab-rep-products')">
+                        <i class="fa-solid fa-boxes-stacked" style="color: #2563eb;"></i>
+                        Representative Products
+                        <span class="tab-count"><?php echo $totalRepProductsCount; ?></span>
                     </button>
                 </div>
 
                 <!-- ========================================== -->
-                <!-- TAB 1: TESTS DIRECTORY                     -->
+                <!-- REPRESENTATIVE PRODUCTS                    -->
                 <!-- ========================================== -->
-                <div class="tab-panel active" id="tab-tests">
+                <div class="tab-panel active" id="tab-rep-products" style="display: block;">
+                    <div class="section-split">
+                        <!-- Add Representative Product Form -->
+                        <div class="admin-form-card">
+                            <div class="form-card-header">
+                                <h3><i class="fa-solid fa-circle-plus" style="color: #2563eb; font-size: 18px;"></i> Add Representative Product</h3>
+                                <span class="form-card-badge"><i class="fa-solid fa-boxes-stacked" style="color: #2563eb;"></i> Product Page Cards</span>
+                            </div>
+                            <form method="POST" enctype="multipart/form-data">
+                                <input type="hidden" name="add_rep_product" value="1">
+                                <div class="admin-form-row">
+                                    <div class="admin-form-group">
+                                        <label>Product Sector <span style="color:#ef4444;">*</span></label>
+                                        <select name="product_id" class="admin-form-control" required>
+                                            <option value="">-- Select Product Sector --</option>
+                                            <?php foreach ($products as $p): ?>
+                                                <option value="<?php echo $p['id']; ?>"><?php echo htmlspecialchars($p['name']); ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </div>
+                                    <div class="admin-form-group">
+                                        <label>Representative Product Name <span style="color:#ef4444;">*</span></label>
+                                        <input type="text" name="rep_name" class="admin-form-control" required placeholder="e.g. Plastic Bottles">
+                                    </div>
+                                    <div class="admin-form-group">
+                                        <label>Standards (Optional)</label>
+                                        <input type="text" name="rep_standards" class="admin-form-control" placeholder="ISO / ASTM / IS">
+                                    </div>
+                                    <div class="admin-form-group">
+                                        <label>Standards PDF (Optional)</label>
+                                        <input type="file" name="standard_pdf" accept=".pdf" class="admin-form-control" style="padding: 8px 10px;">
+                                    </div>
+                                    <div class="admin-form-group">
+                                        <label>Description <span style="color:#ef4444;">*</span></label>
+                                        <input type="text" name="rep_description" class="admin-form-control" required placeholder="Brief testing & evaluation description...">
+                                    </div>
+                                    <div class="admin-form-group" style="margin-bottom: 0;">
+                                        <button type="submit" class="btn-submit">
+                                            <i class="fa-solid fa-plus"></i> Save Product
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Representative Products Table -->
+                        <div class="card table-card" style="margin-top: 0;">
+                            <div class="card-header-modern">
+                                <div class="header-title-sub">
+                                    <h3><i class="fa-solid fa-boxes-stacked" style="color: #2563eb; font-size: 18px;"></i> All Representative Products</h3>
+                                    <span id="rep-count-badge" class="badge-discipline" style="margin-top: 5px;"><?php echo count($allRepProducts); ?> Total</span>
+                                </div>
+
+                                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                    <div class="search-pill-input">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input type="text" id="repSearchInput" placeholder="Search representative product..." onkeyup="filterRepProductsTable()">
+                                    </div>
+
+                                    <select id="repSectorFilter" onchange="filterRepProductsTable()" class="filter-select">
+                                        <option value="">All Product Sectors</option>
+                                        <?php foreach ($products as $p): ?>
+                                            <option value="<?php echo htmlspecialchars(strtolower($p['name'])); ?>"><?php echo htmlspecialchars($p['name']); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="table-scroll-container">
+                                <table class="admin-table" id="repProductsTable">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 60px;">#</th>
+                                            <th>Product Sector</th>
+                                            <th>Representative Product</th>
+                                            <th>Description</th>
+                                            <th>Standards</th>
+                                            <th style="text-align: right; width: 160px;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (!empty($allRepProducts)): ?>
+                                            <?php foreach ($allRepProducts as $idx => $rp): ?>
+                                                <tr class="rep-table-row"
+                                                    data-sector="<?php echo htmlspecialchars(strtolower($rp['product_name'])); ?>"
+                                                    data-name="<?php echo htmlspecialchars(strtolower($rp['name'] . ' ' . $rp['description'])); ?>">
+                                                    <td class="rep-sno" style="font-weight: 700; color: #64748b;"><?php echo $idx + 1; ?></td>
+                                                    <td><span class="badge-discipline"><?php echo htmlspecialchars($rp['product_name']); ?></span></td>
+                                                    <td style="font-weight: 700; color: #0f172a;"><?php echo htmlspecialchars($rp['name']); ?></td>
+                                                    <td style="color: #475569; font-size: 13px; max-width: 420px;"><?php echo htmlspecialchars($rp['description']); ?></td>
+                                                    <td style="color: #64748b; font-size: 12px; font-weight: 600;">
+                                                        <?php if (!empty($rp['standard_pdf'])): ?>
+                                                            <a href="<?php echo htmlspecialchars($rp['standard_pdf']); ?>" target="_blank" style="color: #2563eb; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                                                <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i> View PDF
+                                                            </a>
+                                                        <?php else: ?>
+                                                            <?php echo htmlspecialchars($rp['standards'] ?: 'ISO / ASTM / IS'); ?>
+                                                        <?php endif; ?>
+                                                    </td>
+                                                    <td style="text-align: right; white-space: nowrap;">
+                                                        <button type="button" class="btn-submit" style="padding: 6px 12px; font-size: 12px; margin-right: 6px;"
+                                                            onclick='openEditRepModal(<?php echo json_encode([
+                                                                "id" => $rp["id"],
+                                                                "product_id" => $rp["product_id"],
+                                                                "name" => $rp["name"],
+                                                                "description" => $rp["description"],
+                                                                "standards" => $rp["standards"] ?: "ISO / ASTM / IS"
+                                                            ], JSON_HEX_APOS | JSON_HEX_QUOT); ?>)'>
+                                                            <i class="fa-solid fa-pen"></i> Edit
+                                                        </button>
+                                                        <form method="POST" style="display:inline;" onsubmit="return confirm('Delete this representative product?');">
+                                                            <input type="hidden" name="delete_rep_product" value="1">
+                                                            <input type="hidden" name="rep_id" value="<?php echo $rp['id']; ?>">
+                                                            <button type="submit" class="btn-action-del" title="Delete">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr><td colspan="6" class="empty-state">No representative products configured yet.</td></tr>
+                                        <?php endif; ?>
+                                        <tr id="noRepResultsRow" style="display: none;"><td colspan="6" class="empty-state">No representative products match your filter.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 1: TESTS DIRECTORY (HIDDEN)            -->
+                <!-- ========================================== -->
+                <div class="tab-panel" id="tab-tests">
                     <div class="section-split">
                         <!-- Top: Add Test Form (Horizontal Form Bar) -->
                         <div class="admin-form-card">
@@ -1005,7 +1251,87 @@ $totalMappingsCount = count($mappings);
     </main>
 </div>
 
+<!-- Edit Representative Product Modal -->
+<div id="editRepModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#fff; border-radius:16px; max-width:560px; width:100%; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.2);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+            <h3 style="margin:0; font-size:18px; color:#0f172a;"><i class="fa-solid fa-pen-to-square" style="color:#2563eb; margin-right:8px;"></i>Edit Representative Product</h3>
+            <button type="button" onclick="closeEditRepModal()" style="background:none; border:none; font-size:22px; cursor:pointer; color:#64748b;">&times;</button>
+        </div>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="update_rep_product" value="1">
+            <input type="hidden" name="rep_id" id="edit_rep_id">
+            <div class="admin-form-group" style="margin-bottom:14px;">
+                <label>Product Sector <span style="color:#ef4444;">*</span></label>
+                <select name="product_id" id="edit_rep_product_id" class="admin-form-control" required>
+                    <?php foreach ($products as $p): ?>
+                        <option value="<?php echo $p['id']; ?>"><?php echo htmlspecialchars($p['name']); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="admin-form-group" style="margin-bottom:14px;">
+                <label>Representative Product Name <span style="color:#ef4444;">*</span></label>
+                <input type="text" name="rep_name" id="edit_rep_name" class="admin-form-control" required>
+            </div>
+            <div class="admin-form-group" style="margin-bottom:14px;">
+                <label>Standards</label>
+                <input type="text" name="rep_standards" id="edit_rep_standards" class="admin-form-control">
+            </div>
+            <div class="admin-form-group" style="margin-bottom:14px;">
+                <label>Upload / Replace Standards PDF (Optional)</label>
+                <input type="file" name="standard_pdf" accept=".pdf" class="admin-form-control" style="padding: 8px 10px;">
+            </div>
+            <div class="admin-form-group" style="margin-bottom:20px;">
+                <label>Description <span style="color:#ef4444;">*</span></label>
+                <textarea name="rep_description" id="edit_rep_description" class="admin-form-control" rows="4" required></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" onclick="closeEditRepModal()" style="padding:10px 18px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; cursor:pointer; font-weight:600;">Cancel</button>
+                <button type="submit" class="btn-submit"><i class="fa-solid fa-check"></i> Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
+function filterRepProductsTable() {
+    const q = (document.getElementById('repSearchInput').value || '').toLowerCase().trim();
+    const sector = (document.getElementById('repSectorFilter').value || '').toLowerCase().trim();
+    const rows = document.querySelectorAll('.rep-table-row');
+    let visible = 0;
+    rows.forEach(row => {
+        const rowSector = row.getAttribute('data-sector') || '';
+        const rowName = row.getAttribute('data-name') || '';
+        const matchSector = !sector || rowSector === sector;
+        const matchQ = !q || rowName.includes(q) || rowSector.includes(q);
+        if (matchSector && matchQ) {
+            row.style.display = '';
+            visible++;
+            const sno = row.querySelector('.rep-sno');
+            if (sno) sno.textContent = visible;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    const noRow = document.getElementById('noRepResultsRow');
+    if (noRow) noRow.style.display = (visible === 0 && rows.length > 0) ? '' : 'none';
+    const badge = document.getElementById('rep-count-badge');
+    if (badge) badge.textContent = visible + ' Total';
+}
+
+function openEditRepModal(data) {
+    document.getElementById('edit_rep_id').value = data.id;
+    document.getElementById('edit_rep_product_id').value = data.product_id;
+    document.getElementById('edit_rep_name').value = data.name;
+    document.getElementById('edit_rep_standards').value = data.standards;
+    document.getElementById('edit_rep_description').value = data.description;
+    document.getElementById('editRepModal').style.display = 'flex';
+}
+
+function closeEditRepModal() {
+    document.getElementById('editRepModal').style.display = 'none';
+}
+
 // Tab Switching
 function switchCatalogTab(tabId) {
     document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
@@ -1021,12 +1347,9 @@ function switchCatalogTab(tabId) {
     sessionStorage.setItem('active_catalog_tab', tabId);
 }
 
-// Restore saved tab on reload
+// Always show Representative Products by default
 document.addEventListener('DOMContentLoaded', function() {
-    const savedTab = sessionStorage.getItem('active_catalog_tab');
-    if (savedTab && document.getElementById(savedTab)) {
-        switchCatalogTab(savedTab);
-    }
+    switchCatalogTab('tab-rep-products');
 });
 
 // ==========================================

@@ -2,9 +2,10 @@
 require_once 'includes/db_connect.php';
 
 $slug = isset($_GET['slug']) ? trim($_GET['slug']) : 'polymer-and-polymeric-products';
+$lookupSlug = ($slug === 'plastics-and-plastic-products') ? 'polymer-and-polymeric-products' : $slug;
 
-$stmt = $conn->prepare("SELECT * FROM products WHERE slug = ?");
-$stmt->execute([$slug]);
+$stmt = $conn->prepare("SELECT * FROM products WHERE slug = ? OR slug = ? LIMIT 1");
+$stmt->execute([$slug, $lookupSlug]);
 $product = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$product) {
@@ -20,6 +21,7 @@ $prodName = htmlspecialchars($product['name']);
 $prodDesc = htmlspecialchars($product['description'] ? $product['description'] : "AKC-PTARC provides comprehensive chemical, mechanical, thermal, and regulatory testing services for " . $prodName . ".");
 
 $productItemsMap = [
+    'plastics-and-plastic-products' => ['Plastic Films', 'Plastic Sheets', 'Plastic Laminates', 'Plastic Bottles', 'Plastic Containers', 'Plastic Pipes & Fittings', 'Plastic Rods', 'Plastic Granules/Pellets', 'Plastic Compounds', 'Masterbatches', 'Plastic Caps & Closures', 'Plastic Crates', 'Plastic Bags', 'Plastic Packaging Materials', 'Geomembranes', 'Thermoformed Products', 'Injection Molded Components', 'Blow Molded Products', 'Extruded Profiles', 'Engineering Plastics'],
     'polymer-and-polymeric-products' => ['Plastic Films', 'Plastic Sheets', 'Plastic Laminates', 'Plastic Bottles', 'Plastic Containers', 'Plastic Pipes & Fittings', 'Plastic Rods', 'Plastic Granules/Pellets', 'Plastic Compounds', 'Masterbatches', 'Plastic Caps & Closures', 'Plastic Crates', 'Plastic Bags', 'Plastic Packaging Materials', 'Geomembranes', 'Thermoformed Products', 'Injection Molded Components', 'Blow Molded Products', 'Extruded Profiles', 'Engineering Plastics'],
     'polymer-polymeric-products' => ['Plastic Films', 'Plastic Sheets', 'Plastic Laminates', 'Plastic Bottles', 'Plastic Containers', 'Plastic Pipes & Fittings', 'Plastic Rods', 'Plastic Granules/Pellets', 'Plastic Compounds', 'Masterbatches', 'Plastic Caps & Closures', 'Plastic Crates', 'Plastic Bags', 'Plastic Packaging Materials', 'Geomembranes', 'Thermoformed Products', 'Injection Molded Components', 'Blow Molded Products', 'Extruded Profiles', 'Engineering Plastics'],
     'polymer-polymeric-products-testing' => ['Plastic Films', 'Plastic Sheets', 'Plastic Laminates', 'Plastic Bottles', 'Plastic Containers', 'Plastic Pipes & Fittings', 'Plastic Rods', 'Plastic Granules/Pellets', 'Plastic Compounds', 'Masterbatches', 'Plastic Caps & Closures', 'Plastic Crates', 'Plastic Bags', 'Plastic Packaging Materials', 'Geomembranes', 'Thermoformed Products', 'Injection Molded Components', 'Blow Molded Products', 'Extruded Profiles', 'Engineering Plastics'],
@@ -205,7 +207,6 @@ $official12Slugs = [
     'leather-and-leather-products',
     'toys-and-sports-goods',
     'recyclate-and-recycled-products-food-grade',
-    'pharmaceuticals-products',
     'medical-devices-and-healthcare-products',
     'dyes-paints-pigments-adhesives-and-surface-coatings',
     'food-and-agricultural-products',
@@ -624,9 +625,10 @@ include 'includes/header.php';
                 ]
             ];
 
-            $currentRepStandards = isset($representativeStandardsMap[$slug]) ? $representativeStandardsMap[$slug] : [];
+            $repLookupSlug = ($slug === 'plastics-and-plastic-products') ? 'polymer-and-polymeric-products' : $slug;
+            $currentRepStandards = isset($representativeStandardsMap[$slug]) ? $representativeStandardsMap[$slug] : (isset($representativeStandardsMap[$repLookupSlug]) ? $representativeStandardsMap[$repLookupSlug] : []);
 
-            if (!empty($currentRepStandards)):
+            if (false && !empty($currentRepStandards)):
                 ?>
                 <div class="pr-representative-standards">
                     <div class="pr-rep-header">
@@ -636,6 +638,7 @@ include 'includes/header.php';
                     <div class="pr-rep-grid">
                         <?php
                         $slugToCategoryName = [
+                            'plastics-and-plastic-products' => 'Polymer & Polymeric Products',
                             'polymer-and-polymeric-products' => 'Polymer & Polymeric Products',
                             'rubber-and-rubber-products' => 'Rubber and Rubber products',
                             'leather-and-leather-products' => 'Leather and Leather products',
@@ -928,58 +931,17 @@ include 'includes/header.php';
                 else
                     $prodIcon = 'fa-solid fa-box-open';
                 ?>
-                <div class="pr-sidebar-category <?php echo $isProductActive ? 'active' : ''; ?>"
-                    style="cursor:pointer; display: flex; justify-content: space-between; align-items: center;"
-                    onclick="toggleSidebarList(this)">
+                <a href="dynamic-product.php?slug=<?php echo urlencode($p['slug']); ?>"
+                    class="pr-sidebar-category <?php echo $isProductActive ? 'active' : ''; ?>"
+                    style="cursor:pointer; display: flex; justify-content: space-between; align-items: center; text-decoration: none;">
                     <div style="font-size: 15px; font-weight: 500; color: inherit; text-decoration: none;">
                         <i class="<?php echo $prodIcon; ?>"
                             style="margin-right: 10px; font-size: 15px; width: 20px; display: inline-block; text-align: center; color: #2563eb;"></i>
                         <?php echo htmlspecialchars($p['name']); ?>
                     </div>
-                    <span><i class="bi <?php echo $isProductActive ? 'bi-chevron-down' : 'bi-chevron-right'; ?>"
+                    <span><i class="bi bi-chevron-right"
                             style="font-size: 0.9rem;"></i></span>
-                </div>
-                <ul class="pr-sidebar-list" style="display: <?php echo $isProductActive ? 'block' : 'none'; ?>;">
-                    <?php
-                    $count = 1;
-                    foreach ($discList as $d):
-                        $isCatActive = ($catSlug && (strtolower($catSlug) === strtolower($d['slug']) || strtolower($catSlug) === strtolower($d['name'])));
-                        $catUrl = 'dynamic-product.php?slug=' . urlencode($p['slug']) . '&category=' . urlencode($d['slug']) . '#available-tests';
-
-                        // Assign distinct icon for each discipline
-                        $dName = strtolower($d['name']);
-                        if (str_contains($dName, 'chem'))
-                            $discIcon = 'fa-solid fa-flask';
-                        elseif (str_contains($dName, 'mechan'))
-                            $discIcon = 'fa-solid fa-gears';
-                        elseif (str_contains($dName, 'therm'))
-                            $discIcon = 'fa-solid fa-temperature-high';
-                        elseif (str_contains($dName, 'rheol'))
-                            $discIcon = 'fa-solid fa-droplet';
-                        elseif (str_contains($dName, 'optic'))
-                            $discIcon = 'fa-solid fa-eye';
-                        elseif (str_contains($dName, 'mater'))
-                            $discIcon = 'fa-solid fa-microscope';
-                        elseif (str_contains($dName, 'bio'))
-                            $discIcon = 'fa-solid fa-virus';
-                        elseif (str_contains($dName, 'elec'))
-                            $discIcon = 'fa-solid fa-bolt';
-                        else
-                            $discIcon = 'fa-solid fa-flask';
-                        ?>
-                        <li class="pr-sidebar-item <?php echo $isCatActive && $isProductActive ? 'active' : ''; ?>">
-                            <a href="<?php echo $catUrl; ?>">
-                                <span>
-                                    <i class="<?php echo $discIcon; ?>"></i>
-                                    <?php echo htmlspecialchars($d['name']); ?>
-                                </span>
-                                <span class="pr-sidebar-num"><?php echo str_pad($count, 2, '0', STR_PAD_LEFT); ?></span>
-                            </a>
-                        </li>
-                        <?php
-                        $count++;
-                    endforeach; ?>
-                </ul>
+                </a>
             <?php endforeach; ?>
 
             <div class="pr-sidebar-cta-text" style="margin-top: 20px;">Need help choosing a service?</div>
@@ -994,89 +956,199 @@ include 'includes/header.php';
 ============================== -->
 <section id="available-tests" class="pr-tests-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span>- Laboratory Tests</div>
-        <h2 class="pr-section-title">Available <span class="pr-blue-italic">Tests</span></h2>
+        <div class="pr-section-label"><span class="pr-label-line"></span>- Product Test</div>
+        <h2 class="pr-section-title">Representative <span class="pr-blue-italic">Products</span></h2>
         <p class="pr-tests-desc" style="max-width: 800px;">Our accredited test portfolio covers varying parameters for
             <?php echo $prodName; ?>.
         </p>
 
-        <div class="pr-discipline-tabs"
-            style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px;">
+        <?php
+        $repProducts = [];
+        try {
+            $repStmt = $conn->prepare("SELECT * FROM representative_products WHERE product_id = ? ORDER BY sort_order ASC, id ASC");
+            $repStmt->execute([$product['id']]);
+            $repProducts = $repStmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            $repProducts = [];
+        }
+        ?>
+
+        <?php if (!empty($repProducts)): ?>
             <?php
-            foreach ($testsByDiscipline as $disciplineName => $disciplinetests):
-                $tabId = strtolower(str_replace([' ', '&'], ['-', ''], $disciplineName));
-                $isTabActive = ($disciplineName === $activeDisciplineName);
-                ?>
-                <button class="pr-tab-btn <?php echo $isTabActive ? 'active' : ''; ?>"
-                    onclick="openDisciplineTab(event, 'tab-<?php echo $tabId; ?>')"
-                    style="padding: 10px 22px; border: 1px solid <?php echo $isTabActive ? '#0A58CA' : '#cbd5e1'; ?>; background: <?php echo $isTabActive ? '#0A58CA' : '#f8fafc'; ?>; color: <?php echo $isTabActive ? '#fff' : '#1e293b'; ?>; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; font-family: 'DM Sans', sans-serif; font-size: 14px;">
-                    <?php echo htmlspecialchars($disciplineName); ?>
-                </button>
-                <?php
-            endforeach;
+            $repSlugToCat = [
+                'plastics-and-plastic-products' => 'Polymer & Polymeric Products',
+                'polymer-and-polymeric-products' => 'Polymer & Polymeric Products',
+                'rubber-and-rubber-products' => 'Rubber and Rubber products',
+                'leather-and-leather-products' => 'Leather and Leather products',
+                'medical-devices-and-healthcare-products' => 'Medical devices',
+                'dyes-paints-pigments-adhesives-and-surface-coatings' => 'Dyes and Pigments',
+                'toys-and-sports-goods' => 'Toys and Sports',
+                'textiles-and-textile-products' => 'Textile and Textile Products',
+                'recyclate-and-recycled-products-food-grade' => 'Recycle and Recyclate products'
+            ];
+            $repNameAliases = [
+                'Injection Molded Components' => 'Injection Moulded Products',
+                'Blow Molded Products' => 'Blow Moulded Products',
+                'Geomembranes' => 'Geosynthetics',
+                'Plastic Granules/Pellets' => 'Plastic Raw Material',
+                'Rubber Hoses' => 'Hoses',
+                'Rubber Tubes' => 'Tubes',
+                'Rubber Gaskets' => 'Gaskets',
+                'O-rings' => 'Seals & O-Rings',
+                'Rubber Seals' => 'Seals & O-Rings',
+                'Rubber Belts' => 'Belts',
+                'Rubber Footwear Components' => 'Footwear Rubber',
+                'Automotive Rubber Parts' => 'Automotive Rubber',
+                'Rubber Compounds' => 'Compounded Rubber',
+                'Woven Fabrics' => 'Woven Fabric',
+                'Nonwoven Fabrics' => 'Nonwoven',
+                'Knitted Fabrics' => 'Knitted Fabric',
+                'Fibers' => 'Fibres',
+                'Yarns' => 'Yarn',
+                'Packaging Fabrics' => 'Packaging Textiles',
+                'Upholstery Fabrics' => 'Home Textiles',
+                'PU Leather' => 'Synthetic Leather',
+                'PVC Leather' => 'Synthetic Leather',
+                'Footwear' => 'Footwear Leather',
+                'Handbags' => 'Leather Goods',
+                'Wallets' => 'Leather Goods',
+                'Belts' => 'Leather Goods',
+                'Gloves' => 'Leather Goods',
+                'Jackets' => 'Leather Garments',
+                'Leather Accessories' => 'Leather Goods',
+                "Children's Articles" => 'Children_s Articles',
+                'Food Grade rPET Flakes' => 'rPET Flakes',
+                'rPET Pellets' => 'Recycled Plastic Granules',
+                'rHDPE' => 'Recycled Plastic Products',
+                'rPP' => 'Recycled Plastic Products',
+                'Recycled PE' => 'Recycled Plastic Products',
+                'Recycled Films' => 'Recycled Plastic Packaging',
+                'Recycled Packaging Materials' => 'Recycled Plastic Packaging',
+                'Food Contact Recycled Plastics' => 'Food Contact Recycled PET',
+                'PCR (Post-Consumer Recycled) Materials' => 'PCR Plastics',
+                'Solvent-based Adhesives' => 'Solvent-Based Adhesives',
+                'Water-based Adhesives' => 'Water-Based Adhesives'
+            ];
+            $repCatFolder = $repSlugToCat[$product['slug']] ?? ($repSlugToCat[$slug] ?? '');
             ?>
-        </div>
+            <div class="pr-tests-grid" style="margin-bottom: 40px;">
+                <?php
+                $count = 1;
+                foreach ($repProducts as $rep):
+                    $numStr = str_pad($count, 2, '0', STR_PAD_LEFT);
+                    $repStd = !empty($rep['standards']) ? $rep['standards'] : 'ISO / ASTM / IS';
+                    $repPdfHref = !empty($rep['standard_pdf']) ? $rep['standard_pdf'] : null;
+                    $repIsDocx = false;
 
-        <div class="pr-discipline-content-wrapper">
-            <?php
-            foreach ($testsByDiscipline as $disciplineName => $disciplinetests):
-                $tabId = strtolower(str_replace([' ', '&'], ['-', ''], $disciplineName));
-                $isContentActive = ($disciplineName === $activeDisciplineName);
-                ?>
-                <div id="tab-<?php echo $tabId; ?>" class="pr-tab-content"
-                    style="display: <?php echo $isContentActive ? 'block' : 'none'; ?>; animation: fadeEffect 0.5s;">
-                    <?php if (!empty($disciplinetests)): ?>
-                        <h3
-                            style="margin-top: 10px; margin-bottom: 20px; color: #0A58CA; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; font-size: 1.5rem;">
-                            <?php echo htmlspecialchars($disciplineName); ?> Tests
-                        </h3>
-
-                        <div class="pr-tests-grid" style="margin-bottom: 40px;">
-                            <?php
-                            $count = 1;
-                            foreach ($disciplinetests as $test):
-                                $numStr = str_pad($count, 2, '0', STR_PAD_LEFT);
-                                ?>
-                                <div class="pr-test-card">
-                                    <div class="pr-test-header">
-                                        <span class="pr-test-num">TEST <?php echo $numStr; ?></span>
-                                    </div>
-                                    <h3 class="pr-test-title"><?php echo htmlspecialchars($test['name']); ?></h3>
-                                    <p class="pr-test-desc"><?php echo htmlspecialchars($test['description']); ?></p>
-                                    <div class="pr-test-footer">
-                                        <span
-                                            class="pr-test-standards"><?php echo htmlspecialchars(isset($test['standards']) && !empty($test['standards']) ? $test['standards'] : 'ISO / ASTM'); ?></span>
-                                        <a href="javascript:void(0);"
-                                            onclick="openBookTestPopup('<?php echo htmlspecialchars(addslashes($disciplineName)); ?>', '<?php echo htmlspecialchars(addslashes($prodName)); ?>', '<?php echo htmlspecialchars(addslashes($test['name'])); ?>', '<?php echo htmlspecialchars(addslashes(isset($test['standards']) && !empty($test['standards']) ? $test['standards'] : 'ISO / ASTM')); ?>')"
-                                            class="pr-btn pr-btn-primary pr-btn-sm">Request Test</a>
-                                    </div>
-                                </div>
-                                <?php
-                                $count++;
-                            endforeach;
-                            ?>
+                    if (!$repPdfHref && $repCatFolder !== '') {
+                        $candidates = [$rep['name']];
+                        if (isset($repNameAliases[$rep['name']])) {
+                            $candidates[] = $repNameAliases[$rep['name']];
+                        }
+                        foreach ($candidates as $cand) {
+                            $baseName = $repCatFolder . ' - ' . $cand;
+                            $fsPdf = __DIR__ . '/assets/standards/' . $repCatFolder . '/' . $baseName . '.pdf';
+                            $fsDocx = __DIR__ . '/assets/standards/' . $repCatFolder . '/' . $baseName . '.docx';
+                            if (file_exists($fsPdf)) {
+                                $repPdfHref = 'assets/standards/' . rawurlencode($repCatFolder) . '/' . rawurlencode($baseName . '.pdf');
+                                break;
+                            } elseif (file_exists($fsDocx)) {
+                                $docxRel = 'assets/standards/' . rawurlencode($repCatFolder) . '/' . rawurlencode($baseName . '.docx');
+                                $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+                                if (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false) {
+                                    $publicUrl = "https://akc-beta.vercel.app/" . $docxRel;
+                                } else {
+                                    $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
+                                    $publicUrl = $protocol . "://" . $host . "/" . $docxRel;
+                                }
+                                $repPdfHref = "https://docs.google.com/viewer?url=" . urlencode($publicUrl);
+                                $repIsDocx = true;
+                                break;
+                            }
+                        }
+                    }
+                    ?>
+                    <div class="pr-test-card">
+                        <div class="pr-test-header">
+                            <span class="pr-test-num">PRODUCT <?php echo $numStr; ?></span>
                         </div>
-                    <?php endif; ?>
-
-                    <div class="custom-test-cta"
-                        style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 25px; border-radius: 8px; text-align: center; margin-bottom: 40px;">
-                        <h4 style="color: #081D33; margin-bottom: 10px; font-weight: 700;">Need a Custom Test?</h4>
-                        <p style="color: #64748B; margin-bottom: 15px;">Our scientists can design bespoke
-                            <?php echo strtolower($disciplineName); ?> test programmes for specialised material compositions
-                            and regulatory requirements.
-                        </p>
-                        <a href="mailto:info@akc-ptarc.com"
-                            style="color: #0A58CA; font-weight: 600; text-decoration: none;">Discuss Requirements &nbsp;<i
-                                class="bi bi-arrow-right"></i></a>
+                        <h3 class="pr-test-title"><?php echo htmlspecialchars($rep['name']); ?></h3>
+                        <p class="pr-test-desc"><?php echo htmlspecialchars($rep['description']); ?></p>
+                        <div class="pr-test-footer">
+                            <?php if ($repPdfHref): ?>
+                                <a href="<?php echo htmlspecialchars($repPdfHref); ?>" target="_blank" class="pr-test-standards"
+                                    style="display: inline-flex; align-items: center; gap: 6px; color: #2B7EC0; text-decoration: none; font-weight: 600;">
+                                    <?php if (!$repIsDocx): ?>
+                                        <i class="bi bi-file-earmark-pdf" style="color: #CF3438; font-size: 15px;"></i>
+                                    <?php else: ?>
+                                        <i class="bi bi-file-earmark-word" style="color: #2B7EC0; font-size: 15px;"></i>
+                                    <?php endif; ?>
+                                    <span>View Standards PDF</span>
+                                </a>
+                            <?php else: ?>
+                                <span class="pr-test-standards"><?php echo htmlspecialchars($repStd); ?></span>
+                            <?php endif; ?>
+                            <a href="javascript:void(0);"
+                                onclick="openBookTestPopup('', '<?php echo htmlspecialchars(addslashes($prodName)); ?>', '<?php echo htmlspecialchars(addslashes($rep['name'])); ?>', '<?php echo htmlspecialchars(addslashes($repStd)); ?>')"
+                                class="pr-btn pr-btn-primary pr-btn-sm">Request Test</a>
+                        </div>
                     </div>
-                </div>
-                <?php
-                $firstContent = false;
-            endforeach;
-            ?>
-        </div>
+                    <?php
+                    $count++;
+                endforeach;
+                ?>
+            </div>
 
-        <?php if (empty($testsByDiscipline)): ?>
+            <div class="custom-test-cta"
+                style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 25px; border-radius: 8px; text-align: center; margin-bottom: 40px;">
+                <h4 style="color: #081D33; margin-bottom: 10px; font-weight: 700;">Need a Custom Test?</h4>
+                <p style="color: #64748B; margin-bottom: 15px;">Our scientists can design bespoke
+                    test programmes for specialised material compositions and regulatory requirements.
+                </p>
+                <a href="mailto:info@akc-ptarc.com"
+                    style="color: #0A58CA; font-weight: 600; text-decoration: none;">Discuss Requirements &nbsp;<i
+                        class="bi bi-arrow-right"></i></a>
+            </div>
+        <?php elseif (!empty($testsByDiscipline)): ?>
+            <div class="pr-tests-grid" style="margin-bottom: 40px;">
+                <?php
+                $count = 1;
+                foreach ($testsByDiscipline as $disciplineName => $disciplinetests):
+                    foreach ($disciplinetests as $test):
+                        $numStr = str_pad($count, 2, '0', STR_PAD_LEFT);
+                        ?>
+                        <div class="pr-test-card">
+                            <div class="pr-test-header">
+                                <span class="pr-test-num">TEST <?php echo $numStr; ?></span>
+                            </div>
+                            <h3 class="pr-test-title"><?php echo htmlspecialchars($test['name']); ?></h3>
+                            <p class="pr-test-desc"><?php echo htmlspecialchars($test['description']); ?></p>
+                            <div class="pr-test-footer">
+                                <span
+                                    class="pr-test-standards"><?php echo htmlspecialchars(isset($test['standards']) && !empty($test['standards']) ? $test['standards'] : 'ISO / ASTM'); ?></span>
+                                <a href="javascript:void(0);"
+                                    onclick="openBookTestPopup('<?php echo htmlspecialchars(addslashes($disciplineName)); ?>', '<?php echo htmlspecialchars(addslashes($prodName)); ?>', '<?php echo htmlspecialchars(addslashes($test['name'])); ?>', '<?php echo htmlspecialchars(addslashes(isset($test['standards']) && !empty($test['standards']) ? $test['standards'] : 'ISO / ASTM')); ?>')"
+                                    class="pr-btn pr-btn-primary pr-btn-sm">Request Test</a>
+                            </div>
+                        </div>
+                        <?php
+                        $count++;
+                    endforeach;
+                endforeach;
+                ?>
+            </div>
+
+            <div class="custom-test-cta"
+                style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 25px; border-radius: 8px; text-align: center; margin-bottom: 40px;">
+                <h4 style="color: #081D33; margin-bottom: 10px; font-weight: 700;">Need a Custom Test?</h4>
+                <p style="color: #64748B; margin-bottom: 15px;">Our scientists can design bespoke
+                    test programmes for specialised material compositions and regulatory requirements.
+                </p>
+                <a href="mailto:info@akc-ptarc.com"
+                    style="color: #0A58CA; font-weight: 600; text-decoration: none;">Discuss Requirements &nbsp;<i
+                        class="bi bi-arrow-right"></i></a>
+            </div>
+        <?php else: ?>
             <p>No tests mapped to this product yet.</p>
         <?php endif; ?>
     </div>

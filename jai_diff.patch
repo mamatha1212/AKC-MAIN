@@ -3555,7 +3555,7 @@ index e54574d..f2ac5ba 100644
  
          <!-- 1. Founder Sir (Photo Left, Text Right) -->
 @@ -260,7 +260,7 @@ include 'includes/header.php';
-                     <h3>Dr. S.K.Nayak</h3>
+                     <h3>Dr. S.K. Nayak</h3>
                      <div class="designation">Chief Scientific Advisor, AKC PTARC</div>
                      <div style="margin-top: 10px;">
 -                        <a href="https://drsknayak.in/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #0056b3; font-weight: 500; text-decoration: none; font-size: 0.95rem;">

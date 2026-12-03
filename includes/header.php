@@ -358,7 +358,7 @@
                             </a>
                             <ul class="submenu products-submenu">
                                 <li><a href="dynamic-product.php?slug=polymer-and-polymeric-products"><i
-                                            class="fa-solid fa-shapes"></i> Polymer & Polymeric Products</a></li>
+                                            class="fa-solid fa-shapes"></i> Plastics and Plastic Products</a></li>
                                 <li><a href="dynamic-product.php?slug=rubber-and-rubber-products"><i
                                             class="fa-solid fa-compact-disc"></i> Rubber and Rubber Products</a></li>
                                 <li><a href="dynamic-product.php?slug=textiles-and-textile-products"><i
@@ -370,8 +370,6 @@
                                 <li><a href="dynamic-product.php?slug=recyclate-and-recycled-products-food-grade"><i
                                             class="fa-solid fa-recycle"></i> Recyclate and Recycled Products (Food
                                         Grade)</a></li>
-                                <li><a href="dynamic-product.php?slug=pharmaceuticals-products"><i
-                                            class="fa-solid fa-pills"></i> Pharmaceuticals Products</a></li>
                                 <li><a href="dynamic-product.php?slug=medical-devices-and-healthcare-products"><i
                                             class="fa-solid fa-heart-pulse"></i> Medical Devices and Healthcare
                                         Products</a></li>
@@ -441,7 +439,7 @@
                         Testing &amp; Certification <i class="fa-solid fa-chevron-down"></i>
                     </a>
                     <ul class="submenu">
-                        <li><a href="dynamic-product.php?slug=polymer-and-polymeric-products">Polymer & Polymeric
+                        <li><a href="dynamic-product.php?slug=polymer-and-polymeric-products">Plastics and Plastic
                                 Products</a></li>
                         <li><a href="dynamic-product.php?slug=rubber-and-rubber-products">Rubber and Rubber Products</a>
                         </li>
@@ -452,8 +450,6 @@
                         <li><a href="dynamic-product.php?slug=toys-and-sports-goods">Toys and Sports Goods</a></li>
                         <li><a href="dynamic-product.php?slug=recyclate-and-recycled-products-food-grade">Recyclate and
                                 Recycled Products (Food Grade)</a></li>
-                        <li><a href="dynamic-product.php?slug=pharmaceuticals-products">Pharmaceuticals Products</a>
-                        </li>
                         <li><a href="dynamic-product.php?slug=medical-devices-and-healthcare-products">Medical Devices
                                 and Healthcare Products</a></li>
                         <li><a href="dynamic-product.php?slug=dyes-paints-pigments-adhesives-and-surface-coatings">Dyes,

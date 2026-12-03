@@ -48,10 +48,10 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                 </p>
 
                 <div class="ts-hero-btns">
-                    <a href="#booking" class="btn-ts-primary">
+                    <a href="#enquiry" class="btn-ts-primary">
                         Book a Service
                     </a>
-                    <a href="mailto:info@akc-ptarc.com" class="btn-ts-outline">
+                    <a href="contact-us.php" class="btn-ts-outline">
                         Contact Our Experts
                     </a>
                 </div>
@@ -1114,7 +1114,7 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
                 <a href="#enquiry" class="btn-light">
                     <i class="fa-regular fa-paper-plane"></i> Submit an Enquiry
                 </a>
-                <a href="mailto:info@akc-ptarc.com" class="btn-outline">
+                <a href="contact-us.php" class="btn-outline">
                     <i class="fa-solid fa-headset"></i> Contact Our Experts
                 </a>
             </div>

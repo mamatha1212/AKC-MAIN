@@ -559,8 +559,6 @@ include 'includes/header.php';
                 <a href="dynamic-product.php?slug=recyclate-and-recycled-products-food-grade" class="tab-btn"
                     style="text-decoration: none;"><i class="fa-solid fa-recycle"></i> Recyclate and Recycled Products
                     (Food Grade)</a>
-                <a href="dynamic-product.php?slug=pharmaceuticals-products" class="tab-btn"
-                    style="text-decoration: none;"><i class="fa-solid fa-pills"></i> Pharmaceuticals Products</a>
                 <a href="dynamic-product.php?slug=medical-devices-and-healthcare-products" class="tab-btn"
                     style="text-decoration: none;"><i class="fa-solid fa-heart-pulse"></i> Medical Devices and
                     Healthcare Products</a>

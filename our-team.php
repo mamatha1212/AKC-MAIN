@@ -110,7 +110,9 @@ include 'includes/header.php';
                 }
 
                 .leader-photo {
-                    flex: 0 0 260px;
+                    flex: none;
+                    width: 260px;
+                    max-width: 100%;
                     height: 330px;
                 }
 

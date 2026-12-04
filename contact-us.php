@@ -1264,15 +1264,28 @@ include 'includes/header.php';
                         </div>
 
                         <div class="form-group full-width">
-                            <label for="service">Select Testing Service</label>
-                            <select id="service" required>
-                                <option value="" disabled selected>Select service category</option>
-                                <option value="plastics">Plastics & Resin Testing</option>
-                                <option value="pet">PET Bottle Testing</option>
-                                <option value="chemicals">Chemical Testing & Analysis</option>
-                                <option value="woven">Woven & Non-Woven Testing</option>
-                                <option value="medical">Medical Devices Compliance</option>
-                                <option value="other">Other Accreditations</option>
+                            <label for="service">Select Service / Product Sector</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select service or product sector</option>
+                                <optgroup label="Testing &amp; Certification (Product Sectors)">
+                                    <option value="Plastics and Plastic Products">Plastics and Plastic Products</option>
+                                    <option value="Rubber and Rubber Products">Rubber and Rubber Products</option>
+                                    <option value="Textiles and Textile Products">Textiles and Textile Products</option>
+                                    <option value="Leather and Leather Products">Leather and Leather Products</option>
+                                    <option value="Toys and Sports Goods">Toys and Sports Goods</option>
+                                    <option value="Recyclate and Recycled Products (Food Grade)">Recyclate and Recycled Products (Food Grade)</option>
+                                    <option value="Medical Devices and Healthcare Products">Medical Devices and Healthcare Products</option>
+                                    <option value="Dyes, Paints, Pigments, Adhesives and Surface Coatings">Dyes, Paints, Pigments, Adhesives and Surface Coatings</option>
+                                    <option value="Food and Agricultural Products">Food and Agricultural Products</option>
+                                    <option value="Water and Packaged Drinking Water">Water and Packaged Drinking Water</option>
+                                    <option value="Electrical and Electronics">Electrical and Electronics</option>
+                                </optgroup>
+                                <optgroup label="Other Services">
+                                    <option value="Advisory Services">Advisory Services</option>
+                                    <option value="Academic &amp; Upskilling">Academic &amp; Upskilling</option>
+                                    <option value="Applied Research">Applied Research</option>
+                                    <option value="Other / General Enquiry">Other / General Enquiry</option>
+                                </optgroup>
                             </select>
                         </div>
 

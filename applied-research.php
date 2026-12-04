@@ -98,7 +98,6 @@ include 'includes/header.php';
     .ar-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-top: 3px solid var(--accent-red);
         border-radius: 14px;
         padding: 26px 22px;
         transition: all 0.25s ease;
@@ -108,9 +107,8 @@ include 'includes/header.php';
 
     .ar-card:hover {
         transform: translateY(-4px);
-        border-color: #cbd5e1;
-        border-top-color: var(--accent-red);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        border-color: #bfdbfe;
+        box-shadow: 0 12px 28px rgba(10, 88, 202, 0.08);
     }
 
     .ar-card-icon {
@@ -118,7 +116,6 @@ include 'includes/header.php';
         height: 46px;
         border-radius: 12px;
         background: rgba(207, 52, 56, 0.09);
-        border: 1px solid rgba(207, 52, 56, 0.2);
         color: var(--accent-red);
         display: flex;
         align-items: center;
@@ -146,10 +143,6 @@ include 'includes/header.php';
 
     .ar-list li {
         margin-bottom: 5px;
-    }
-
-    .ar-list li::marker {
-        color: var(--accent-red);
     }
 
     /* 3. Our Approach - Connected Journey Pathway */
@@ -456,7 +449,7 @@ include 'includes/header.php';
     }
 
     .ar-check-list li i {
-        color: var(--accent-red);
+        color: var(--primary-blue);
         margin-top: 3px;
         flex-shrink: 0;
     }
@@ -487,7 +480,6 @@ include 'includes/header.php';
     .ar-focus-banner {
         height: 120px;
         background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
-        border-bottom: 3px solid var(--accent-red);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -502,7 +494,6 @@ include 'includes/header.php';
         border-radius: 50%;
         background: #ffffff;
         color: var(--accent-red);
-        border: 2px solid var(--accent-red);
         display: flex;
         align-items: center;
         justify-content: center;

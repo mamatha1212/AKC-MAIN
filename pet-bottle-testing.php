@@ -47,7 +47,7 @@
             <div class="pr-section-label">
                 <span class="pr-label-line"></span> CONTACT US
             </div>
-            <h2 class="pr-contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+            <h2 class="pr-contact-phone"><a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a></h2>
             <hr class="pr-card-divider">
             <div class="pr-contact-links">
                 <a href="mailto:info@akc-ptarc.com" class="pr-contact-email" style="text-decoration: none;">
@@ -518,7 +518,7 @@
                     </div>
                     <div class="pr-form-group">
                         <label class="pr-form-label">Phone Number <span>*</span></label>
-                        <input type="tel" class="pr-input" placeholder="+91 12345 67890">
+                        <input type="tel" class="pr-input" placeholder="+91 82603 90783">
                     </div>
                 </div>
                 <div class="pr-form-group">

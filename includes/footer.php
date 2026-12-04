@@ -70,7 +70,7 @@
                     <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="contact-text">
                         <h5>Phone</h5>
-                        <p><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></p>
+                        <p><a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a></p>
                         <p>Mon–Sat, 9:00 AM – 6:30 PM</p>
                     </div>
                 </div>

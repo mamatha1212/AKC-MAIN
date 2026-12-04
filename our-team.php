@@ -332,8 +332,11 @@ include 'includes/header.php';
                     industry and society.</p>
                 <div class="quote-end">Innovation creates value only when it is grounded in evidence.</div>
                 <div style="margin-top: 25px;">
-                    <h3>Dr. S.K. Nayak</h3>
-                    <div class="designation">Chief Scientific Advisor, AKC PTARC</div>
+                    <h3>Dr. SK Nayak</h3>
+                    <div class="designation">Chief Scientific Advisor &amp; Administrator</div>
+                    <p style="margin: 4px 0 0; font-size: 0.95rem; color: #64748b;">
+                        <a href="mailto:sknayak@akc-ptarc.com" style="color: inherit; text-decoration: none;">sknayak@akc-ptarc.com</a>
+                    </p>
                     <div style="margin-top: 10px;">
                         <a href="https://drsknayak.in/" target="_blank"
                             style="display: inline-flex; align-items: center; gap: 8px; color: #0056b3; font-weight: 500; text-decoration: none; font-size: 0.95rem;">
@@ -354,104 +357,37 @@ include 'includes/header.php';
                     required to uphold the highest standards of quality, accuracy, and professional service.</p>
             </div>
 
-            <!-- Scientific & Quality Leadership -->
-            <div class="team-category">
-                <h3 class="reveal">Scientific & Quality Leadership</h3>
-                <div class="team-grid reveal-group">
-                    <div class="team-card reveal-child">
-                        <h4>Dr. Rahul Dubey</h4>
-                        <p class="designation">Laboratory-in-Chief</p>
-                        <p class="qual">Ph.D. in Polymer Chemistry</p>
-                        <p class="email"><a href="mailto:labochief@akc-ptarc.com"
-                                style="color: inherit;">labochief@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Dr. Meenakshi Tanwar</h4>
-                        <p class="designation">Academic &amp; Upskilling Head &amp; Sr. Scientist</p>
-                        <p class="qual">Ph.D. in Chemistry</p>
-                        <p class="email"><a href="mailto:meenakshi.srsqm@akc-ptarc.com"
-                                style="color: inherit;">meenakshi.srsqm@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Dr. Asish K. Sahu</h4>
-                        <p class="designation">Senior Scientist & Technical Manager (TM)</p>
-                        <p class="qual">Ph.D. in Chemistry</p>
-                        <p class="email"><a href="mailto:asish.srstm@akc-ptarc.com"
-                                style="color: inherit;">asish.srstm@akc-ptarc.com</a></p>
-                    </div>
-                </div>
-            </div>
-
             <!-- Scientific & Technical Team -->
             <div class="team-category">
                 <h3 class="reveal">Scientific & Technical Team</h3>
                 <div class="team-grid reveal-group">
                     <div class="team-card reveal-child">
+                        <h4>Dr. Meenakshi Tanwar</h4>
+                        <p class="designation">Sr. Scientist and Head of Academic &amp; Upskilling</p>
+                        <p class="email"><a href="mailto:meenakshi@akc-ptarc.com"
+                                style="color: inherit;">meenakshi@akc-ptarc.com</a></p>
+                    </div>
+                    <div class="team-card reveal-child">
+                        <h4>Dr. Asish K. Sahu</h4>
+                        <p class="designation">Sr. Scientist &amp; Quality Manager</p>
+                        <p class="email"><a href="mailto:asish@akc-ptarc.com"
+                                style="color: inherit;">asish@akc-ptarc.com</a></p>
+                    </div>
+                    <div class="team-card reveal-child">
                         <h4>Dr. Tusharkanta Nayak</h4>
-                        <p class="designation">Scientist</p>
-                        <p class="qual">Ph.D. in Chemistry</p>
-                        <p class="email"><a href="mailto:tushar.sci@akc-ptarc.com"
-                                style="color: inherit;">tushar.sci@akc-ptarc.com</a></p>
+                        <p class="designation">Scientist &amp; Technical Manager</p>
+                        <p class="email"><a href="mailto:tushar@akc-ptarc.com"
+                                style="color: inherit;">tushar@akc-ptarc.com</a></p>
                     </div>
                     <div class="team-card reveal-child">
                         <h4>Vishakha Gaur</h4>
                         <p class="designation">Technical Officer (Strategy &amp; Business Development)</p>
-                        <p class="qual">M.Tech. in Chemical Engineering</p>
-                        <p class="email"><a href="mailto:vishakha.to@akc-ptarc.com"
-                                style="color: inherit;">vishakha.to@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Akankshya Rath</h4>
-                        <p class="designation">Technical Officer</p>
-                        <p class="qual">M.Sc. Tech. in Material Science and Engineering</p>
-                        <p class="email"><a href="mailto:akankshya.to@akc-ptarc.com"
-                                style="color: inherit;">akankshya.to@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Shubham Pandey</h4>
-                        <p class="designation">Assistant Technical Officer</p>
-                        <p class="qual">Diploma in Plastic Engineering</p>
-                        <p class="email"><a href="mailto:shubham.ato@akc-ptarc.com"
-                                style="color: inherit;">shubham.ato@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Syed Rizwan Ali</h4>
-                        <p class="designation">Assistant Technical Officer</p>
-                        <p class="qual">M.Sc. in Chemistry</p>
-                        <p class="email"><a href="mailto:rizwan.ato@akc-ptarc.com"
-                                style="color: inherit;">rizwan.ato@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Balkrishna Tripathi</h4>
-                        <p class="designation">Assistant Technical Officer</p>
-                        <p class="qual">M.Sc. Tech. in Material Science and Engineering</p>
-                        <p class="email"><a href="mailto:balkrishna.ato@akc-ptarc.com"
-                                style="color: inherit;">balkrishna.ato@akc-ptarc.com</a></p>
-                    </div>
-                    <div class="team-card reveal-child">
-                        <h4>Anshul Sharma</h4>
-                        <p class="designation">Analyst</p>
-                        <p class="qual">B.Sc. in Biotechnology</p>
-                        <p class="email"><a href="mailto:anshul.jto@akc-ptarc.com"
-                                style="color: inherit;">anshul.jto@akc-ptarc.com</a></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Laboratory & Client Support -->
-            <div class="team-category">
-                <h3 class="reveal">Laboratory & Client Support</h3>
-                <div class="team-grid reveal-group"
-                    style="grid-template-columns: repeat(auto-fit, minmax(280px, 400px)); justify-content: center;">
-                    <div class="team-card reveal-child">
-                        <h4>Shivam Kumar</h4>
-                        <p class="designation">Laboratory Analyst</p>
-                        <p class="qual">B.Sc. (PCM)</p>
+                        <p class="email"><a href="mailto:vishakha@akc-ptarc.com"
+                                style="color: inherit;">vishakha@akc-ptarc.com</a></p>
                     </div>
                     <div class="team-card reveal-child">
                         <h4>Pushpanjali</h4>
-                        <p class="designation">Front Desk Executive</p>
-                        <p class="qual">Bachelor's Degree</p>
+                        <p class="designation">Executive - Customer Care</p>
                         <p class="email"><a href="mailto:info@akc-ptarc.com"
                                 style="color: inherit;">info@akc-ptarc.com</a></p>
                     </div>

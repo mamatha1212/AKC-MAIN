@@ -1159,7 +1159,7 @@ include 'includes/header.php';
                     <a href="javascript:void(0)"
                         onclick="document.getElementById('enquiry').scrollIntoView({behavior: 'smooth'})"
                         class="btn btn-white">Send us enquiry</a>
-                    <a href="tel:+911234567890" class="btn btn-outline-white"><i
+                    <a href="tel:+918260390783" class="btn btn-outline-white"><i
                             class="bi bi-telephone-fill btn-icon-bi"></i> Call Us Now</a>
                 </div>
             </div>
@@ -1206,10 +1206,10 @@ include 'includes/header.php';
                     </div>
                     <div class="info-card-title">Phone Number</div>
                     <div class="info-card-text">
-                        +91 12345 67890<br>
+                        +91 82603 90783<br>
                         Mon-Sat, 9:00 AM to 6:30 PM
                     </div>
-                    <a href="tel:+911234567890" class="info-card-link">Call Now <i class="bi bi-arrow-right"></i></a>
+                    <a href="tel:+918260390783" class="info-card-link">Call Now <i class="bi bi-arrow-right"></i></a>
                 </div>
 
 
@@ -1391,7 +1391,7 @@ include 'includes/header.php';
                             <div class="location-item-icon"><i class="bi bi-telephone-fill"></i></div>
                             <div class="location-item-text">
                                 <strong>Phone Enquiries</strong>
-                                <a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a>
+                                <a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a>
                             </div>
                         </div>
 
@@ -1768,7 +1768,7 @@ include 'includes/header.php';
                         <h4 style="font-size: 22px; font-weight: 600; margin-bottom: 12px;">Still have questions?</h4>
                         <p style="margin-bottom: 20px; color: rgba(255,255,255,0.9); font-size: 15px;">Our technical
                             team is happy to walk you through any specific requirements or concerns you may have.</p>
-                        <a href="tel:+911234567890" class="btn btn-white"
+                        <a href="tel:+918260390783" class="btn btn-white"
                             style="background: white; color: var(--primary-blue); padding: 12px 24px; border-radius: 8px; font-weight: 500; text-decoration: none; display: inline-block;">Ask
                             Our Team &rarr;</a>
                     </div>

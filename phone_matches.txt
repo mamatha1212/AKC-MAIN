@@ -1,0 +1,52 @@
+admin\profile_settings.php:354:                                        <input type="text" name="phone" value="<?php echo htmlspecialchars($user['phone'] ?? ''); ?>" placeholder="+91 00000 00000">
+admin_credentials.php:19:$candidates = ['Mamatha@123', 'Admin@123', 'admin', 'admin123', 'password', '123456'];
+advisory-service.php:99:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+advisory-service.php:974:                            <input type="hidden" name="country_code" value="+91">
+applied-research.php:875:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+ash-content-testing.php:46:            <h2 class="pr-contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+ash-content-testing.php:386:                        <input type="tel" class="pr-input" placeholder="+91 12345 67890">
+assets\uploads\email_logs\email_log.html:204:                        <td style='padding: 8px 0; font-weight: 500;'>+91 7671866605</td>
+assets\uploads\email_logs\email_log.html:225:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:254:            <li><strong>Phone:</strong> +91 7671866605</li>
+assets\uploads\email_logs\email_log.html:311:                        <td style='padding: 8px 0; font-weight: 500;'>+91 7671866605</td>
+assets\uploads\email_logs\email_log.html:332:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:361:            <li><strong>Phone:</strong> +91 7671866605</li>
+assets\uploads\email_logs\email_log.html:418:                        <td style='padding: 8px 0; font-weight: 500;'>+91 7671866605</td>
+assets\uploads\email_logs\email_log.html:439:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:468:            <li><strong>Phone:</strong> +91 7671866605</li>
+assets\uploads\email_logs\email_log.html:525:                        <td style='padding: 8px 0; font-weight: 500;'>+91 6305601319</td>
+assets\uploads\email_logs\email_log.html:583:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:612:            <li><strong>Phone:</strong> +91 6305601319</li>
+assets\uploads\email_logs\email_log.html:669:                        <td style='padding: 8px 0; font-weight: 500;'>+91 6305601319</td>
+assets\uploads\email_logs\email_log.html:727:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:756:            <li><strong>Phone:</strong> +91 6305601319</li>
+assets\uploads\email_logs\email_log.html:885:                        <td style='padding: 8px 0; font-weight: 500;'>+91 7671866606</td>
+assets\uploads\email_logs\email_log.html:943:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+assets\uploads\email_logs\email_log.html:972:            <li><strong>Phone:</strong> +91 7671866606</li>
+book-test.php:17:    $country_code = trim($_POST['country_code'] ?? '+91');
+book-test.php:604:                                <input type="hidden" name="country_code" value="+91">
+chemical-testing.php:62:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+chemicals.php:173:            <h2 class="contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+client\profile_settings.php:353:                                        <input type="text" name="phone" value="<?php echo htmlspecialchars($user['phone'] ?? ''); ?>" placeholder="+91 00000 00000">
+contact-us.php:1162:                    <a href="tel:+911234567890" class="btn btn-outline-white"><i
+contact-us.php:1209:                        +91 12345 67890<br>
+contact-us.php:1212:                    <a href="tel:+911234567890" class="info-card-link">Call Now <i class="bi bi-arrow-right"></i></a>
+contact-us.php:1394:                                <a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a>
+contact-us.php:1771:                        <a href="tel:+911234567890" class="btn btn-white"
+dynamic-discipline.php:151:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+dynamic-product.php:389:            <h2 class="pr-contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+includes\db_connect.php:148:                    (44, 'test', '3', 'Sample testing description', 'assets/images/plastic_resin/PET Bottles.webp', 'Mamatha', 'AKC Client', 'mamathasurekha2@gmail.com', '+91 7671866605', 'Standard testing parameters', 'Pending', datetime('now'))");
+includes\db_connect.php:211:                    (43, 'AA', '2', 'Sample test submission', '6a159775e3e76.png', 'AA', 'AKC Client', 'mamatha14031995@gmail.com', '+91 9876543210', 'Quality and performance testing', 'Pending', datetime('now'))");
+includes\db_connect.php:220:                    (42, 'Polymer Specimen', '2', 'Client sample testing', '6a4f72db336a6.jpeg', 'Mamatha', 'AKC Client', 'mamatha14031995@gmail.com', '+91 9876543210', 'Standard testing parameters', 'Pending', datetime('now', '-15 minutes'))");
+includes\db_connect.php:229:                    (44, 'test', '3', 'Sample testing description', 'assets/images/plastic_resin/PET Bottles.webp', 'Mamatha', 'AKC Client', 'mamathasurekha2@gmail.com', '+91 7671866605', 'Standard testing parameters', 'Pending', datetime('now'))");
+includes\footer.php:73:                        <p><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></p>
+includes\mail_sender.php:317:                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+mechanical-testing.php:72:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+pet-bottle-testing.php:50:            <h2 class="pr-contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+pet-bottle-testing.php:521:                        <input type="tel" class="pr-input" placeholder="+91 12345 67890">
+polymer-polymeric-products-testing.php:55:            <h2 class="pr-contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+profile_settings.php:521:                                                placeholder="+91 00000 00000">
+super_admin\admins.php:15:    $password = substr(str_shuffle('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*'), 0, 10);
+super_admin\profile_settings.php:363:                                        <input type="text" name="phone" value="<?php echo htmlspecialchars($user['phone'] ?? ''); ?>" placeholder="+91 00000 00000">
+testing-and-certification.php:75:                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+testing-qc-analysis.php:39:            <h2 class="contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>

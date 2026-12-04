@@ -170,7 +170,7 @@
             <div class="section-subtitle">
                 <span class="line"></span> CONTACT US
             </div>
-            <h2 class="contact-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h2>
+            <h2 class="contact-phone"><a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a></h2>
             <hr class="card-divider">
             <div class="contact-links">
                 <a href="mailto:info@akc-ptarc.com" class="contact-email" style="text-decoration: none;">

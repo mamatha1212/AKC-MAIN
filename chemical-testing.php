@@ -59,7 +59,7 @@ include 'includes/header.php';
                     <h5>CONTACT US</h5>
                 </div>
 
-                <h3 class="widget-phone"><a href="tel:+911234567890" style="color: inherit; text-decoration: none;">+91 12345 67890</a></h3>
+                <h3 class="widget-phone"><a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a></h3>
 
                 <div class="widget-email-row">
                     <i class="fa-regular fa-envelope"></i>

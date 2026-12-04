@@ -314,7 +314,7 @@ function akc_send_booking_confirmation($booking) {
             </ol>
 
             <p style='margin-top: 30px; font-size: 13px; color: #64748b;'>
-                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 12345 67890</strong> or email <strong>info@akc-ptarc.com</strong>.
+                Need urgent assistance? Call our lab helpdesk directly at <strong>+91 82603 90783</strong> or email <strong>info@akc-ptarc.com</strong>.
             </p>
         </div>
         <div style='background: #f1f5f9; padding: 20px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;'>

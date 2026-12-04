@@ -1651,40 +1651,110 @@ include 'includes/header.php';
 </div>
 
 <script>
-    function openBookTestPopup(disciplineName = '', productName = '', testName = '', standards = '') {
-        var modal = document.getElementById('bookTestModal');
-        var iframe = document.getElementById('bookTestIframe');
-        var loader = document.getElementById('bookTestLoader');
+    (function () {
+        var preloaded = false;
+        var currentProductName = <?php echo json_encode($prodName); ?>;
 
-        if (!disciplineName) {
-            var activeTab = document.querySelector('.pr-tab-btn.active') || document.querySelector('.pr-tab.active');
-            if (activeTab) {
-                disciplineName = activeTab.innerText.trim();
+        function setIframeFields(iframe, disciplineName, productName, testName) {
+            try {
+                var doc = iframe.contentDocument || iframe.contentWindow.document;
+                if (!doc) return false;
+                var discEl = doc.getElementById('discipline_select');
+                var prodEl = doc.getElementById('product_select');
+                var testEl = doc.getElementById('testing_type_select');
+                if (!prodEl || !testEl) return false;
+
+                if (discEl && disciplineName) discEl.value = disciplineName;
+
+                if (productName) {
+                    var targetProd = productName.toLowerCase().trim();
+                    for (var i = 0; i < prodEl.options.length; i++) {
+                        if (prodEl.options[i].text.toLowerCase().trim() === targetProd || prodEl.options[i].value.toLowerCase().trim() === targetProd) {
+                            prodEl.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+
+                if (testName) {
+                    var foundTest = false;
+                    var targetTest = testName.toLowerCase().trim();
+                    for (var j = 0; j < testEl.options.length; j++) {
+                        if (testEl.options[j].value.toLowerCase().trim() === targetTest || testEl.options[j].text.toLowerCase().trim() === targetTest) {
+                            testEl.selectedIndex = j;
+                            foundTest = true;
+                            break;
+                        }
+                    }
+                    if (!foundTest) {
+                        var opt = doc.createElement('option');
+                        opt.value = testName;
+                        opt.textContent = testName;
+                        opt.selected = true;
+                        testEl.appendChild(opt);
+                    }
+                }
+                return true;
+            } catch (e) {
+                return false;
             }
         }
 
-        var url = 'book-test.php?popup=1';
-        if (disciplineName) url += '&discipline=' + encodeURIComponent(disciplineName);
-        if (productName) url += '&product=' + encodeURIComponent(productName);
-        if (testName) url += '&test=' + encodeURIComponent(testName);
-        if (standards) url += '&standards=' + encodeURIComponent(standards);
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var iframe = document.getElementById('bookTestIframe');
+                if (iframe && !iframe.getAttribute('src')) {
+                    iframe.onload = function () {
+                        preloaded = true;
+                        var loader = document.getElementById('bookTestLoader');
+                        if (loader) loader.style.display = 'none';
+                    };
+                    iframe.src = 'book-test.php?popup=1&product=' + encodeURIComponent(currentProductName || '');
+                }
+            }, 300);
+        });
 
-        if (loader) loader.style.display = 'flex';
-        iframe.onload = function () {
-            if (loader) loader.style.display = 'none';
+        window.openBookTestPopup = function (disciplineName = '', productName = '', testName = '', standards = '') {
+            var modal = document.getElementById('bookTestModal');
+            var iframe = document.getElementById('bookTestIframe');
+            var loader = document.getElementById('bookTestLoader');
+
+            if (!disciplineName) {
+                var activeTab = document.querySelector('.pr-tab-btn.active') || document.querySelector('.pr-tab.active');
+                if (activeTab) {
+                    disciplineName = activeTab.innerText.trim();
+                }
+            }
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            if (preloaded && setIframeFields(iframe, disciplineName, productName, testName)) {
+                if (loader) loader.style.display = 'none';
+                return;
+            }
+
+            var url = 'book-test.php?popup=1';
+            if (disciplineName) url += '&discipline=' + encodeURIComponent(disciplineName);
+            if (productName) url += '&product=' + encodeURIComponent(productName);
+            if (testName) url += '&test=' + encodeURIComponent(testName);
+            if (standards) url += '&standards=' + encodeURIComponent(standards);
+
+            if (loader) loader.style.display = 'flex';
+            iframe.onload = function () {
+                preloaded = true;
+                setIframeFields(iframe, disciplineName, productName, testName);
+                if (loader) loader.style.display = 'none';
+            };
+            iframe.src = url;
         };
-        iframe.src = url;
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
 
-    function closeBookTestPopup() {
-        var modal = document.getElementById('bookTestModal');
-        var iframe = document.getElementById('bookTestIframe');
-        iframe.src = '';
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
+        window.closeBookTestPopup = function () {
+            var modal = document.getElementById('bookTestModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+    })();
 </script>
 
 <!-- Standards PDF Preview Modal -->

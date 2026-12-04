@@ -98,6 +98,7 @@ include 'includes/header.php';
     .ar-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
+        border-top: 3px solid var(--accent-red);
         border-radius: 14px;
         padding: 26px 22px;
         transition: all 0.25s ease;
@@ -107,16 +108,18 @@ include 'includes/header.php';
 
     .ar-card:hover {
         transform: translateY(-4px);
-        border-color: #bfdbfe;
-        box-shadow: 0 12px 28px rgba(10, 88, 202, 0.08);
+        border-color: #cbd5e1;
+        border-top-color: var(--accent-red);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
     }
 
     .ar-card-icon {
         width: 46px;
         height: 46px;
         border-radius: 12px;
-        background: linear-gradient(135deg, rgba(10, 88, 202, 0.12), rgba(56, 189, 248, 0.18));
-        color: var(--primary-blue);
+        background: rgba(207, 52, 56, 0.09);
+        border: 1px solid rgba(207, 52, 56, 0.2);
+        color: var(--accent-red);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -143,6 +146,10 @@ include 'includes/header.php';
 
     .ar-list li {
         margin-bottom: 5px;
+    }
+
+    .ar-list li::marker {
+        color: var(--accent-red);
     }
 
     /* 3. Our Approach - Connected Journey Pathway */
@@ -261,8 +268,8 @@ include 'includes/header.php';
         width: 28px;
         height: 28px;
         border-radius: 7px;
-        background: rgba(10, 88, 202, 0.1);
-        color: var(--primary-blue);
+        background: rgba(207, 52, 56, 0.09);
+        color: var(--accent-red);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -449,7 +456,7 @@ include 'includes/header.php';
     }
 
     .ar-check-list li i {
-        color: var(--primary-blue);
+        color: var(--accent-red);
         margin-top: 3px;
         flex-shrink: 0;
     }
@@ -480,12 +487,27 @@ include 'includes/header.php';
     .ar-focus-banner {
         height: 120px;
         background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
+        border-bottom: 3px solid var(--accent-red);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(255, 255, 255, 0.92);
-        font-size: 40px;
         position: relative;
+    }
+
+    .ar-focus-banner i {
+        position: relative;
+        z-index: 2;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: var(--accent-red);
+        border: 2px solid var(--accent-red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
     .ar-focus-banner::after {

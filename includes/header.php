@@ -396,7 +396,13 @@
                 </div>
 
                 <!-- Action Button -->
-                <div class="header-actions">
+                <div class="header-actions" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                    <a href="contact-us.php#enquiry" class="header-enquiry-btn"
+                        style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #2B7EC0; color: #ffffff; border: 1.5px solid #2B7EC0; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: all 0.25s ease;"
+                        onmouseover="this.style.background='#2369A1'; this.style.borderColor='#2369A1';"
+                        onmouseout="this.style.background='#2B7EC0'; this.style.borderColor='#2B7EC0';">
+                        <i class="fa-regular fa-paper-plane"></i> Send an Enquiry
+                    </a>
                     <a href="login.php" class="member-login">
                         <i class="fa-solid fa-lock"></i> Login
                     </a>
@@ -470,6 +476,10 @@
                 <li><a href="contact-us.php">Contact Us</a></li>
             </ul>
             <div class="drawer-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="contact-us.php#enquiry" class="member-login"
+                    style="justify-content: center; background: #2B7EC0; color: #ffffff; border-color: #2B7EC0;">
+                    <i class="fa-regular fa-paper-plane"></i> Send an Enquiry
+                </a>
                 <a href="login.php" class="member-login" style="justify-content: center;">
                     <i class="fa-solid fa-lock"></i> Login
                 </a>

@@ -252,3 +252,9 @@ header {
         color: var(--primary-blue);
     }
 }
+
+@media (max-width: 768px) {
+    .header-enquiry-btn {
+        display: none !important;
+    }
+}

@@ -398,7 +398,7 @@
                 <!-- Action Button -->
                 <div class="header-actions">
                     <a href="login.php" class="member-login">
-                        <i class="fa-solid fa-lock"></i> Member Login
+                        <i class="fa-solid fa-lock"></i> Login
                     </a>
                     <button class="mobile-menu-toggle" id="menuToggleBtn" aria-label="Toggle Menu">
                         <i class="fa-solid fa-bars"></i>
@@ -471,7 +471,7 @@
             </ul>
             <div class="drawer-actions" style="display: flex; flex-direction: column; gap: 10px;">
                 <a href="login.php" class="member-login" style="justify-content: center;">
-                    <i class="fa-solid fa-lock"></i> Member Login
+                    <i class="fa-solid fa-lock"></i> Login
                 </a>
             </div>
         </div>

@@ -280,7 +280,7 @@ $totalMappingsCount = count($mappings);
 $allRepProducts = [];
 try {
     $allRepProducts = $conn->query("
-        SELECT rp.*, p.name as product_name
+        SELECT rp.*, p.name as product_name, p.slug as product_slug
         FROM representative_products rp
         JOIN products p ON rp.product_id = p.id
         ORDER BY p.sort_order ASC, p.name ASC, rp.sort_order ASC, rp.id ASC
@@ -288,6 +288,93 @@ try {
 } catch (Throwable $e) {
     $allRepProducts = [];
 }
+
+$adminRepSlugToCat = [
+    'plastics-and-plastic-products' => 'Polymer & Polymeric Products',
+    'polymer-and-polymeric-products' => 'Polymer & Polymeric Products',
+    'rubber-and-rubber-products' => 'Rubber and Rubber products',
+    'leather-and-leather-products' => 'Leather and Leather products',
+    'medical-devices-and-healthcare-products' => 'Medical devices',
+    'dyes-paints-pigments-adhesives-and-surface-coatings' => 'Dyes and Pigments',
+    'toys-and-sports-goods' => 'Toys and Sports',
+    'textiles-and-textile-products' => 'Textile and Textile Products',
+    'recyclate-and-recycled-products-food-grade' => 'Recycle and Recyclate products'
+];
+$adminRepAliases = [
+    'Injection Molded Components' => 'Injection Moulded Products',
+    'Blow Molded Products' => 'Blow Moulded Products',
+    'Geomembranes' => 'Geosynthetics',
+    'Plastic Granules/Pellets' => 'Plastic Raw Material',
+    'Rubber Hoses' => 'Hoses',
+    'Rubber Tubes' => 'Tubes',
+    'Rubber Gaskets' => 'Gaskets',
+    'O-rings' => 'Seals & O-Rings',
+    'Rubber Seals' => 'Seals & O-Rings',
+    'Rubber Belts' => 'Belts',
+    'Rubber Footwear Components' => 'Footwear Rubber',
+    'Automotive Rubber Parts' => 'Automotive Rubber',
+    'Rubber Compounds' => 'Compounded Rubber',
+    'Woven Fabrics' => 'Woven Fabric',
+    'Nonwoven Fabrics' => 'Nonwoven',
+    'Knitted Fabrics' => 'Knitted Fabric',
+    'Fibers' => 'Fibres',
+    'Yarns' => 'Yarn',
+    'Packaging Fabrics' => 'Packaging Textiles',
+    'Upholstery Fabrics' => 'Home Textiles',
+    'PU Leather' => 'Synthetic Leather',
+    'PVC Leather' => 'Synthetic Leather',
+    'Footwear' => 'Footwear Leather',
+    'Handbags' => 'Leather Goods',
+    'Wallets' => 'Leather Goods',
+    'Belts' => 'Leather Goods',
+    'Gloves' => 'Leather Goods',
+    'Jackets' => 'Leather Garments',
+    'Leather Accessories' => 'Leather Goods',
+    "Children's Articles" => 'Children_s Articles',
+    'Food Grade rPET Flakes' => 'rPET Flakes',
+    'rPET Pellets' => 'Recycled Plastic Granules',
+    'rHDPE' => 'Recycled Plastic Products',
+    'rPP' => 'Recycled Plastic Products',
+    'Recycled PE' => 'Recycled Plastic Products',
+    'Recycled Films' => 'Recycled Plastic Packaging',
+    'Recycled Packaging Materials' => 'Recycled Plastic Packaging',
+    'Food Contact Recycled Plastics' => 'Food Contact Recycled PET',
+    'PCR (Post-Consumer Recycled) Materials' => 'PCR Plastics',
+    'Solvent-based Adhesives' => 'Solvent-Based Adhesives',
+    'Water-based Adhesives' => 'Water-Based Adhesives'
+];
+
+foreach ($allRepProducts as &$rpItem) {
+    $resolvedPdf = null;
+    $resolvedLabel = '';
+    if (!empty($rpItem['standard_pdf'])) {
+        $resolvedPdf = $rpItem['standard_pdf'];
+        $resolvedLabel = (strpos($resolvedPdf, 'data:') === 0) ? ($rpItem['name'] . '.pdf') : basename($resolvedPdf);
+    } else {
+        $catFolder = $adminRepSlugToCat[$rpItem['product_slug']] ?? '';
+        if ($catFolder !== '') {
+            $cands = [$rpItem['name']];
+            if (isset($adminRepAliases[$rpItem['name']])) {
+                $cands[] = $adminRepAliases[$rpItem['name']];
+            }
+            foreach ($cands as $cand) {
+                $base = $catFolder . ' - ' . $cand;
+                if (file_exists(__DIR__ . '/assets/standards/' . $catFolder . '/' . $base . '.pdf')) {
+                    $resolvedPdf = 'assets/standards/' . rawurlencode($catFolder) . '/' . rawurlencode($base . '.pdf');
+                    $resolvedLabel = $base . '.pdf';
+                    break;
+                } elseif (file_exists(__DIR__ . '/assets/standards/' . $catFolder . '/' . $base . '.docx')) {
+                    $resolvedPdf = 'assets/standards/' . rawurlencode($catFolder) . '/' . rawurlencode($base . '.docx');
+                    $resolvedLabel = $base . '.docx';
+                    break;
+                }
+            }
+        }
+    }
+    $rpItem['resolved_pdf'] = $resolvedPdf;
+    $rpItem['resolved_pdf_label'] = $resolvedLabel;
+}
+unset($rpItem);
 $totalRepProductsCount = count($allRepProducts);
 ?>
 <!DOCTYPE html>
@@ -863,8 +950,8 @@ $totalRepProductsCount = count($allRepProducts);
                             </div>
                             <form method="POST" enctype="multipart/form-data">
                                 <input type="hidden" name="add_rep_product" value="1">
-                                <div class="admin-form-row">
-                                    <div class="admin-form-group">
+                                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+                                    <div class="admin-form-group" style="margin-bottom: 0;">
                                         <label>Product Sector <span style="color:#ef4444;">*</span></label>
                                         <select name="product_id" class="admin-form-control" required>
                                             <option value="">-- Select Product Sector --</option>
@@ -873,24 +960,22 @@ $totalRepProductsCount = count($allRepProducts);
                                             <?php endforeach; ?>
                                         </select>
                                     </div>
-                                    <div class="admin-form-group">
-                                        <label>Representative Product Name <span style="color:#ef4444;">*</span></label>
+                                    <div class="admin-form-group" style="margin-bottom: 0;">
+                                        <label>Product Name <span style="color:#ef4444;">*</span></label>
                                         <input type="text" name="rep_name" class="admin-form-control" required placeholder="e.g. Plastic Bottles">
                                     </div>
-                                    <div class="admin-form-group">
-                                        <label>Standards (Optional)</label>
-                                        <input type="text" name="rep_standards" class="admin-form-control" placeholder="ISO / ASTM / IS">
-                                    </div>
-                                    <div class="admin-form-group">
+                                    <div class="admin-form-group" style="margin-bottom: 0;">
                                         <label>Standards PDF (Optional)</label>
                                         <input type="file" name="standard_pdf" accept=".pdf" class="admin-form-control" style="padding: 8px 10px;">
                                     </div>
-                                    <div class="admin-form-group">
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; margin-top: 16px;">
+                                    <div class="admin-form-group" style="margin-bottom: 0;">
                                         <label>Description <span style="color:#ef4444;">*</span></label>
                                         <input type="text" name="rep_description" class="admin-form-control" required placeholder="Brief testing & evaluation description...">
                                     </div>
                                     <div class="admin-form-group" style="margin-bottom: 0;">
-                                        <button type="submit" class="btn-submit">
+                                        <button type="submit" class="btn-submit" style="white-space: nowrap; height: 42px;">
                                             <i class="fa-solid fa-plus"></i> Save Product
                                         </button>
                                     </div>
@@ -925,12 +1010,12 @@ $totalRepProductsCount = count($allRepProducts);
                                 <table class="admin-table" id="repProductsTable">
                                     <thead>
                                         <tr>
-                                            <th style="width: 60px;">#</th>
+                                            <th style="width: 45px;">#</th>
                                             <th>Product Sector</th>
                                             <th>Representative Product</th>
                                             <th>Description</th>
-                                            <th>Standards</th>
-                                            <th style="text-align: right; width: 160px;">Actions</th>
+                                            <th style="white-space: nowrap;">Standards PDF</th>
+                                            <th style="text-align: right; width: 120px;">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -942,31 +1027,32 @@ $totalRepProductsCount = count($allRepProducts);
                                                     <td class="rep-sno" style="font-weight: 700; color: #64748b;"><?php echo $idx + 1; ?></td>
                                                     <td><span class="badge-discipline"><?php echo htmlspecialchars($rp['product_name']); ?></span></td>
                                                     <td style="font-weight: 700; color: #0f172a;"><?php echo htmlspecialchars($rp['name']); ?></td>
-                                                    <td style="color: #475569; font-size: 13px; max-width: 420px;"><?php echo htmlspecialchars($rp['description']); ?></td>
-                                                    <td style="color: #64748b; font-size: 12px; font-weight: 600;">
-                                                        <?php if (!empty($rp['standard_pdf'])): ?>
-                                                            <a href="<?php echo htmlspecialchars($rp['standard_pdf']); ?>" target="_blank" style="color: #2563eb; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                                    <td style="color: #475569; font-size: 13px; max-width: 280px;"><?php echo htmlspecialchars($rp['description']); ?></td>
+                                                    <td style="color: #64748b; font-size: 12px; font-weight: 600; white-space: nowrap;">
+                                                        <?php if (!empty($rp['resolved_pdf'])): ?>
+                                                            <a href="<?php echo htmlspecialchars($rp['resolved_pdf']); ?>" target="_blank" style="color: #2563eb; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
                                                                 <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i> View PDF
                                                             </a>
                                                         <?php else: ?>
-                                                            <?php echo htmlspecialchars($rp['standards'] ?: 'ISO / ASTM / IS'); ?>
+                                                            <span style="color: #94a3b8;">No PDF</span>
                                                         <?php endif; ?>
                                                     </td>
                                                     <td style="text-align: right; white-space: nowrap;">
-                                                        <button type="button" class="btn-submit" style="padding: 6px 12px; font-size: 12px; margin-right: 6px;"
+                                                        <button type="button" class="btn-submit" style="padding: 6px 10px; font-size: 12px; margin-right: 4px;"
                                                             onclick='openEditRepModal(<?php echo json_encode([
                                                                 "id" => $rp["id"],
                                                                 "product_id" => $rp["product_id"],
                                                                 "name" => $rp["name"],
                                                                 "description" => $rp["description"],
-                                                                "standards" => $rp["standards"] ?: "ISO / ASTM / IS"
+                                                                "pdf_url" => $rp["resolved_pdf"] ?? "",
+                                                                "pdf_label" => $rp["resolved_pdf_label"] ?? ""
                                                             ], JSON_HEX_APOS | JSON_HEX_QUOT); ?>)'>
                                                             <i class="fa-solid fa-pen"></i> Edit
                                                         </button>
                                                         <form method="POST" style="display:inline;" onsubmit="return confirm('Delete this representative product?');">
                                                             <input type="hidden" name="delete_rep_product" value="1">
                                                             <input type="hidden" name="rep_id" value="<?php echo $rp['id']; ?>">
-                                                            <button type="submit" class="btn-action-del" title="Delete">
+                                                            <button type="submit" class="btn-action-del" style="padding: 6px 10px;" title="Delete">
                                                                 <i class="fa-solid fa-trash"></i>
                                                             </button>
                                                         </form>
@@ -1274,11 +1360,8 @@ $totalRepProductsCount = count($allRepProducts);
                 <input type="text" name="rep_name" id="edit_rep_name" class="admin-form-control" required>
             </div>
             <div class="admin-form-group" style="margin-bottom:14px;">
-                <label>Standards</label>
-                <input type="text" name="rep_standards" id="edit_rep_standards" class="admin-form-control">
-            </div>
-            <div class="admin-form-group" style="margin-bottom:14px;">
                 <label>Upload / Replace Standards PDF (Optional)</label>
+                <div id="edit_rep_current_pdf" style="margin-bottom: 8px; font-size: 12.5px;"></div>
                 <input type="file" name="standard_pdf" accept=".pdf" class="admin-form-control" style="padding: 8px 10px;">
             </div>
             <div class="admin-form-group" style="margin-bottom:20px;">
@@ -1323,8 +1406,13 @@ function openEditRepModal(data) {
     document.getElementById('edit_rep_id').value = data.id;
     document.getElementById('edit_rep_product_id').value = data.product_id;
     document.getElementById('edit_rep_name').value = data.name;
-    document.getElementById('edit_rep_standards').value = data.standards;
     document.getElementById('edit_rep_description').value = data.description;
+    const pdfBox = document.getElementById('edit_rep_current_pdf');
+    if (data.pdf_url) {
+        pdfBox.innerHTML = '<span style="color:#475569; font-weight:600;">Current file: </span><a href="' + data.pdf_url + '" target="_blank" style="color:#2563eb; font-weight:600; text-decoration:none;"><i class="fa-solid fa-file-pdf" style="color:#ef4444; margin-right:4px;"></i>' + (data.pdf_label || 'View PDF') + '</a>';
+    } else {
+        pdfBox.innerHTML = '<span style="color:#94a3b8;">No PDF attached yet</span>';
+    }
     document.getElementById('editRepModal').style.display = 'flex';
 }
 

@@ -1076,8 +1076,10 @@ include 'includes/header.php';
                         <p class="pr-test-desc"><?php echo htmlspecialchars($rep['description']); ?></p>
                         <div class="pr-test-footer">
                             <?php if ($repPdfHref): ?>
-                                <a href="<?php echo htmlspecialchars($repPdfHref); ?>" target="_blank" class="pr-test-standards"
-                                    style="display: inline-flex; align-items: center; gap: 6px; color: #2B7EC0; text-decoration: none; font-weight: 600;">
+                                <a href="javascript:void(0);"
+                                    onclick="openPdfPopup('<?php echo htmlspecialchars(addslashes($repPdfHref)); ?>', '<?php echo htmlspecialchars(addslashes($rep['name'])); ?>')"
+                                    class="pr-test-standards"
+                                    style="display: inline-flex; align-items: center; gap: 6px; color: #2B7EC0; text-decoration: none; font-weight: 600; cursor: pointer;">
                                     <?php if (!$repIsDocx): ?>
                                         <i class="bi bi-file-earmark-pdf" style="color: #CF3438; font-size: 15px;"></i>
                                     <?php else: ?>
@@ -1639,6 +1641,11 @@ include 'includes/header.php';
         <button onclick="closeBookTestPopup()"
             style="position:absolute; top:20px; right:20px; background:#fff; border:1px solid #e2e8f0; width:40px; height:40px; border-radius:50%; font-size:1.2rem; cursor:pointer; color:#0A58CA; z-index:10; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgba(0,0,0,0.1); transition:all 0.3s;"><i
                 class="bi bi-x-lg"></i></button>
+        <div id="bookTestLoader"
+            style="position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; z-index:5; color:#2B7EC0; font-weight:600; font-size:15px;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size:28px;"></i>
+            <span>Loading Request Form...</span>
+        </div>
         <iframe id="bookTestIframe" src="" style="width:100%; height:100%; border:none;"></iframe>
     </div>
 </div>
@@ -1647,6 +1654,7 @@ include 'includes/header.php';
     function openBookTestPopup(disciplineName = '', productName = '', testName = '', standards = '') {
         var modal = document.getElementById('bookTestModal');
         var iframe = document.getElementById('bookTestIframe');
+        var loader = document.getElementById('bookTestLoader');
 
         if (!disciplineName) {
             var activeTab = document.querySelector('.pr-tab-btn.active') || document.querySelector('.pr-tab.active');
@@ -1661,6 +1669,10 @@ include 'includes/header.php';
         if (testName) url += '&test=' + encodeURIComponent(testName);
         if (standards) url += '&standards=' + encodeURIComponent(standards);
 
+        if (loader) loader.style.display = 'flex';
+        iframe.onload = function () {
+            if (loader) loader.style.display = 'none';
+        };
         iframe.src = url;
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
@@ -1669,6 +1681,53 @@ include 'includes/header.php';
     function closeBookTestPopup() {
         var modal = document.getElementById('bookTestModal');
         var iframe = document.getElementById('bookTestIframe');
+        iframe.src = '';
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+</script>
+
+<!-- Standards PDF Preview Modal -->
+<div id="pdfPreviewModal" onclick="if(event.target === this) closePdfPopup();"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(3px);">
+    <div style="background:#fff; width:95%; max-width:1100px; height:90vh; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; background:#0f172a; color:#fff; gap:12px;">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <i class="bi bi-file-earmark-pdf" style="color:#CF3438; font-size:18px; flex-shrink:0;"></i>
+                <span id="pdfPreviewTitle" style="font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Standards PDF</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <a id="pdfPreviewNewTab" href="#" target="_blank"
+                    style="color:#fff; background:#2B7EC0; padding:6px 12px; border-radius:6px; font-size:12.5px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="bi bi-box-arrow-up-right"></i> Open in New Tab
+                </a>
+                <button type="button" onclick="closePdfPopup()"
+                    style="background:rgba(255,255,255,0.12); border:none; width:34px; height:34px; border-radius:50%; color:#fff; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+        <iframe id="pdfPreviewIframe" src="" style="width:100%; flex:1; border:none; background:#f8fafc;"></iframe>
+    </div>
+</div>
+
+<script>
+    function openPdfPopup(url, title) {
+        var modal = document.getElementById('pdfPreviewModal');
+        var iframe = document.getElementById('pdfPreviewIframe');
+        var titleEl = document.getElementById('pdfPreviewTitle');
+        var newTabEl = document.getElementById('pdfPreviewNewTab');
+
+        if (titleEl) titleEl.textContent = (title ? title + ' — Standards' : 'Standards PDF');
+        if (newTabEl) newTabEl.href = url;
+        iframe.src = url;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfPopup() {
+        var modal = document.getElementById('pdfPreviewModal');
+        var iframe = document.getElementById('pdfPreviewIframe');
         iframe.src = '';
         modal.style.display = 'none';
         document.body.style.overflow = 'auto';

@@ -106,7 +106,11 @@ if (!$conn) {
         }
 
         try {
-            $accountsToSync = [
+            $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
+            $isAuthScript = in_array($currentScript, ['login.php', 'admin_login.php', 'index.php'], true);
+            $userCount = (int) $conn->query("SELECT COUNT(*) FROM users")->fetchColumn();
+            if ($isAuthScript || $userCount === 0) {
+                $accountsToSync = [
                 ['username' => 'mamatha', 'email' => 'mamatha14031995@gmail.com', 'pass' => 'Mamatha@123', 'role' => 'client', 'fullname' => 'Mamatha'],
                 ['username' => 'mamathasurekha2@gmail.com', 'email' => 'mamathasurekha2@gmail.com', 'pass' => 'Mamatha@123', 'role' => 'client', 'fullname' => 'Mamatha'],
                 ['username' => 'gadigitalsolutionss@gmail.com', 'email' => 'gadigitalsolutionss@gmail.com', 'pass' => 'Mamatha@123', 'role' => 'client', 'fullname' => 'Customer'],
@@ -135,6 +139,7 @@ if (!$conn) {
 
             // Ensure admin5 (admin@akc.com) does NOT hold testings so mamathasurekha14@gmail.com is the sole Testings admin
             $conn->exec("UPDATE users SET permissions = '[]' WHERE LOWER(username) = 'admin5' OR LOWER(email) = 'admin@akc.com'");
+            }
             $chk44 = $conn->query("SELECT id FROM test_bookings WHERE id = 44")->fetch();
             if (!$chk44) {
                 $conn->exec("INSERT OR IGNORE INTO test_bookings 

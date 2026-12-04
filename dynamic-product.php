@@ -944,7 +944,7 @@ include 'includes/header.php';
                 </a>
             <?php endforeach; ?>
 
-            <div class="pr-sidebar-cta-text" style="margin-top: 20px;">Need help choosing a service?</div>
+            <div class="pr-sidebar-cta-text" style="margin-top: 0; padding: 12px 20px 8px;">Need help choosing a service?</div>
             <a href="contact-us.php" class="pr-btn pr-btn-primary pr-btn-full">Talk to an Expert</a>
         </div>
 

@@ -357,10 +357,19 @@ include 'includes/header.php';
                     required to uphold the highest standards of quality, accuracy, and professional service.</p>
             </div>
 
-            <!-- Scientific & Technical Team -->
+            <!-- Scientific & Quality Leadership -->
             <div class="team-category">
-                <h3 class="reveal">Scientific & Technical Team</h3>
-                <div class="team-grid reveal-group">
+                <h3 class="reveal">Scientific &amp; Quality Leadership</h3>
+                <div class="reveal-group" style="max-width: 380px; margin: 0 auto 30px;">
+                    <div class="team-card reveal-child">
+                        <h4>Dr. Rahul Dubey</h4>
+                        <p class="designation">Laboratory-in-Chief</p>
+                        <p class="qual">Ph.D. in Polymer Chemistry</p>
+                        <p class="email"><a href="mailto:labochief@akc-ptarc.com"
+                                style="color: inherit;">labochief@akc-ptarc.com</a></p>
+                    </div>
+                </div>
+                <div class="team-grid reveal-group" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
                     <div class="team-card reveal-child">
                         <h4>Dr. Meenakshi Tanwar</h4>
                         <p class="designation">Sr. Scientist and Head of Academic &amp; Upskilling</p>
@@ -379,6 +388,14 @@ include 'includes/header.php';
                         <p class="email"><a href="mailto:tushar@akc-ptarc.com"
                                 style="color: inherit;">tushar@akc-ptarc.com</a></p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Client Support -->
+            <div class="team-category">
+                <h3 class="reveal">Client Support</h3>
+                <div class="team-grid reveal-group"
+                    style="grid-template-columns: repeat(auto-fit, minmax(280px, 400px)); justify-content: center;">
                     <div class="team-card reveal-child">
                         <h4>Vishakha Gaur</h4>
                         <p class="designation">Technical Officer (Strategy &amp; Business Development)</p>

@@ -369,7 +369,7 @@ include 'includes/header.php';
                 <span class="pr-bc-sep">></span>
                 <span class="pr-bc-current"><?php echo $prodName; ?></span>
             </nav>
-            <div class="pr-hero-label">- Product View</div>
+            <div class="pr-hero-label"><span class="pr-label-line"></span> Product View</div>
             <h1 class="pr-hero-title"><strong><?php echo str_replace(' Testing', '', $prodName); ?></strong> <span
                     class="pr-blue">Testing</span></h1>
             <p class="pr-hero-desc"><?php echo $prodDesc; ?></p>
@@ -379,22 +379,6 @@ include 'includes/header.php';
                     class="pr-btn pr-btn-white"><i class="bi bi-clipboard-check"></i> Request Testing</a>
                 <a href="contact-us.php" class="pr-btn pr-btn-outline-white">Contact Experts</a>
             </div>
-        </div>
-
-        <!-- Right: Contact Card -->
-        <div class="pr-hero-contact-card">
-            <div class="pr-section-label">
-                <span class="pr-label-line"></span> Contact Us
-            </div>
-            <h2 class="pr-contact-phone"><a href="tel:+918260390783" style="color: inherit; text-decoration: none;">+91 82603 90783</a></h2>
-            <hr class="pr-card-divider">
-            <div class="pr-contact-links">
-                <a href="mailto:info@akc-ptarc.com" class="pr-contact-email" style="text-decoration: none;">
-                    <i class="bi bi-envelope"></i> Email Us: info@akc-ptarc.com
-                </a>
-            </div>
-            <a href="mailto:info@akc-ptarc.com?subject=Enquiry from <?php echo htmlspecialchars(addslashes($prodName ?? 'Product Page')); ?>"
-                class="pr-btn pr-btn-primary pr-btn-full">Send us a request</a>
         </div>
     </div>
 </section>
@@ -407,7 +391,7 @@ include 'includes/header.php';
 
         <!-- Left: Overview Content -->
         <div class="pr-overview-content">
-            <div class="pr-section-label">- Overview</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Overview</div>
             <h2 class="pr-section-title"><?php echo $prodName; ?> <br><span class="pr-blue-italic">We Deal In</span>
             </h2>
 
@@ -885,6 +869,39 @@ include 'includes/header.php';
                 background: #bfdbfe !important;
                 color: #1e40af !important;
             }
+
+            @media (min-width: 992px) {
+                .pr-hero-inner {
+                    display: grid !important;
+                    grid-template-columns: 1fr 340px !important;
+                    gap: 40px !important;
+                    align-items: start !important;
+                }
+                .pr-overview-section {
+                    padding-top: 40px !important;
+                    padding-bottom: 40px !important;
+                }
+                .pr-overview-inner {
+                    display: grid !important;
+                    grid-template-columns: 1fr 340px !important;
+                    gap: 40px !important;
+                    align-items: start !important;
+                }
+                .pr-sidebar {
+                    margin-top: -435px !important;
+                    position: relative !important;
+                    z-index: 15 !important;
+                }
+            }
+
+            @media (max-width: 991px) {
+                .pr-hero-inner {
+                    grid-template-columns: 1fr !important;
+                }
+                .pr-sidebar {
+                    margin-top: 24px !important;
+                }
+            }
         </style>
 
         <div class="pr-sidebar">
@@ -956,7 +973,7 @@ include 'includes/header.php';
 ============================== -->
 <section id="available-tests" class="pr-tests-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span>- Product Test</div>
+        <div class="pr-section-label"><span class="pr-label-line"></span> Product Test</div>
         <h2 class="pr-section-title">Representative <span class="pr-blue-italic">Products</span></h2>
         <p class="pr-tests-desc" style="max-width: 800px;">Our accredited test portfolio covers varying parameters for
             <?php echo $prodName; ?>.
@@ -1161,7 +1178,7 @@ include 'includes/header.php';
 ============================== -->
 <section class="pr-products-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span> - Related Categories</div>
+        <div class="pr-section-label"><span class="pr-label-line"></span> Related Categories</div>
         <h2 class="pr-section-title">Products for <span class="pr-blue-italic">Testing</span></h2>
         <p>Explore related chemical testing categories available at AKC-PTARC:</p>
 
@@ -1262,7 +1279,7 @@ include 'includes/header.php';
 
         <!-- Left: Expert Guidance -->
         <div class="pr-faq-left">
-            <div class="pr-section-label">- Support</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Support</div>
             <h2 class="pr-faq-title"><em>Frequently Asked<br>Questions</em></h2>
             <p class="pr-faq-sub">Find answers to the most common questions about our chemical testing and certification
                 services.</p>
@@ -1618,7 +1635,7 @@ include 'includes/header.php';
 <section class="pr-cta">
     <div class="container pr-cta-inner">
         <div class="pr-cta-content">
-            <div class="pr-section-label">- Get Started</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Get Started</div>
             <h2 class="pr-cta-title">Need Plastic & Polymer <br><span class="pr-blue">Testing Services?</span></h2>
             <p class="pr-cta-desc">Our accredited laboratory team is ready to discuss your testing needs, process
                 globally recognised test results for your plastic and resin-based products.</p>

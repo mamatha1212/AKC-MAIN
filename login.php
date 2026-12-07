@@ -31,8 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($username && $password) {
         try {
             $lowerUser = strtolower($username);
-            $stmt = $conn->prepare("SELECT * FROM users WHERE (LOWER(username) = LOWER(:input) OR LOWER(email) = LOWER(:input)) LIMIT 1");
-            $stmt->bindParam(':input', $username);
+            $stmt = $conn->prepare("SELECT * FROM users WHERE (LOWER(username) = LOWER(:input1) OR LOWER(email) = LOWER(:input2)) LIMIT 1");
+            $stmt->bindParam(':input1', $username);
+            $stmt->bindParam(':input2', $username);
             $stmt->execute();
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -79,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Auto-create user if matching known list or recognized temporary format
             if (!$user && ($matchesKnown || $isClientTempPass) && $matchedInfo) {
                 $hash = password_hash($password, PASSWORD_DEFAULT);
-                $ins = $conn->prepare("INSERT INTO users (username, password, role, fullname, email, is_active, created_at) VALUES (:u, :p, :r, :f, :e, 1, datetime('now'))");
+                $ins = $conn->prepare("INSERT INTO users (username, password, role, fullname, email, is_active, created_at) VALUES (:u, :p, :r, :f, :e, 1, NOW())");
                 $ins->execute([
                     'u' => $username,
                     'p' => $hash,

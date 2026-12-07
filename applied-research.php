@@ -811,7 +811,7 @@ include 'includes/header.php';
             <!-- Left Info Block -->
             <div class="ts-hero-info">
                 <div class="ts-subtitle">
-                    <span class="dot"></span>— APPLIED RESEARCH
+                    — APPLIED RESEARCH
                 </div>
 
                 <h1 class="ts-hero-title">

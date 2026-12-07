@@ -108,8 +108,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $booking_id = $conn->lastInsertId();
 
             // 4. Notifications & Client Account Creation / Recognition
-            $stmtUser = $conn->prepare("SELECT id, username, email, role, password, plain_password FROM users WHERE LOWER(email) = LOWER(:email) OR LOWER(username) = LOWER(:email) LIMIT 1");
-            $stmtUser->execute(['email' => $email]);
+            $stmtUser = $conn->prepare("SELECT id, username, email, role, password, plain_password FROM users WHERE LOWER(email) = LOWER(:email1) OR LOWER(username) = LOWER(:email2) LIMIT 1");
+            $stmtUser->execute(['email1' => $email, 'email2' => $email]);
             $existing_user = $stmtUser->fetch(PDO::FETCH_ASSOC);
 
             $is_new_account = false;
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $createStmt = $conn->prepare("
                     INSERT INTO users (username, email, password, plain_password, role, fullname, phone, is_active, created_at)
-                    VALUES (:username, :email, :password, :plain_pass, 'client', :fullname, :phone, 1, datetime('now'))
+                    VALUES (:username, :email, :password, :plain_pass, 'client', :fullname, :phone, 1, NOW())
                 ");
                 $createStmt->execute([
                     'username' => $email,

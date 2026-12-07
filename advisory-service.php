@@ -34,7 +34,7 @@ $products = $productsStmt->fetchAll(PDO::FETCH_ASSOC);
             <!-- Left Info Block -->
             <div class="ts-hero-info">
                 <div class="ts-subtitle">
-                    <span class="dot"></span>— SUPPORT SERVICES
+                    — SUPPORT SERVICES
                 </div>
 
                 <h1 class="ts-hero-title">

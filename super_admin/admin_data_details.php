@@ -181,6 +181,134 @@ if ($isTestingsAdmin || !empty($target_admin)) {
         .admin-table td {
             white-space: nowrap;
         }
+
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .filter-search-wrap {
+            position: relative;
+            flex: 1 1 240px;
+            min-width: 200px;
+        }
+
+        .filter-search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .filter-input,
+        .filter-select {
+            height: 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 13px;
+            font-family: inherit;
+            padding: 0 12px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .filter-search-wrap .filter-input {
+            width: 100%;
+            padding-left: 34px;
+        }
+
+        .filter-input:focus,
+        .filter-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .filter-reset-btn {
+            height: 38px;
+            padding: 0 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .filter-reset-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .pagination-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .pagination-info {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .page-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
@@ -290,8 +418,33 @@ if ($isTestingsAdmin || !empty($target_admin)) {
                     <!-- Bookings Table for this Admin -->
                     <div class="card table-card">
                         <div class="card-header">
-                            <h3>Bookings in this Admin's Scope (<?php echo count($bookings); ?>)</h3>
+                            <h3>Bookings in this Admin's Scope (<span id="visibleBookingCount"><?php echo count($bookings); ?></span>)</h3>
                             <small style="color: #64748b;">Read-only view for Super Admin auditing</small>
+                        </div>
+                        <div class="filter-toolbar">
+                            <div class="filter-search-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="bookingSearchInput" class="filter-input"
+                                    placeholder="Search by ID, sample, client name, or email...">
+                            </div>
+                            <select id="bookingStatusFilter" class="filter-select" aria-label="Filter by status">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="accept">In Progress</option>
+                                <option value="complete">Completed</option>
+                                <option value="cancel">Rejected</option>
+                                <option value="overdue">Overdue</option>
+                            </select>
+                            <input type="date" id="bookingDateFrom" class="filter-input" title="From submission date" aria-label="From date">
+                            <input type="date" id="bookingDateTo" class="filter-input" title="To submission date" aria-label="To date">
+                            <select id="bookingPerPage" class="filter-select" aria-label="Rows per page">
+                                <option value="10" selected>10 / page</option>
+                                <option value="25">25 / page</option>
+                                <option value="50">50 / page</option>
+                            </select>
+                            <button type="button" id="bookingResetBtn" class="filter-reset-btn">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
                         </div>
                         <div class="table-responsive">
                             <table class="admin-table">
@@ -305,14 +458,20 @@ if ($isTestingsAdmin || !empty($target_admin)) {
                                         <th>Target Due Date</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="bookingsTableBody">
                                     <?php if (count($bookings) > 0): ?>
                                         <?php foreach ($bookings as $b):
                                             $st = $b['status'];
                                             $isOverdue = ($st === 'Accept' && !empty($b['estimated_time']) && strtotime($b['estimated_time']) < time());
                                             $displaySt = ($st === 'Accept') ? 'In Progress' : (($st === 'Cancel') ? 'Rejected' : $st);
+                                            $rowDate = !empty($b['created_at']) ? date('Y-m-d', strtotime($b['created_at'])) : '';
+                                            $searchText = strtolower('#' . $b['id'] . ' ' . $b['sample_type'] . ' ' . $b['fullname'] . ' ' . $b['email'] . ' ' . $displaySt);
                                             ?>
-                                            <tr>
+                                            <tr class="booking-data-row"
+                                                data-search="<?php echo htmlspecialchars($searchText); ?>"
+                                                data-status="<?php echo htmlspecialchars(strtolower($st)); ?>"
+                                                data-overdue="<?php echo $isOverdue ? '1' : '0'; ?>"
+                                                data-date="<?php echo htmlspecialchars($rowDate); ?>">
                                                 <td><strong>#<?php echo $b['id']; ?></strong></td>
                                                 <td>
                                                     <strong><?php echo htmlspecialchars($b['sample_type']); ?></strong><br>
@@ -353,6 +512,9 @@ if ($isTestingsAdmin || !empty($target_admin)) {
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
+                                        <tr id="noFilterMatchRow" style="display: none;">
+                                            <td colspan="6" class="empty-state">No bookings match your current search or filter criteria.</td>
+                                        </tr>
                                     <?php else: ?>
                                         <tr>
                                             <td colspan="6" class="empty-state">No bookings currently active within this
@@ -361,6 +523,10 @@ if ($isTestingsAdmin || !empty($target_admin)) {
                                     <?php endif; ?>
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="pagination-bar" id="bookingPaginationBar" style="display: none;">
+                            <div class="pagination-info" id="bookingPaginationInfo"></div>
+                            <div class="pagination-controls" id="bookingPaginationControls"></div>
                         </div>
                     </div>
 
@@ -383,6 +549,135 @@ if ($isTestingsAdmin || !empty($target_admin)) {
             </div>
         </main>
     </div>
+
+    <script>
+        (function () {
+            const rows = Array.from(document.querySelectorAll('.booking-data-row'));
+            if (!rows.length) return;
+
+            const searchInput = document.getElementById('bookingSearchInput');
+            const statusFilter = document.getElementById('bookingStatusFilter');
+            const dateFrom = document.getElementById('bookingDateFrom');
+            const dateTo = document.getElementById('bookingDateTo');
+            const perPageSelect = document.getElementById('bookingPerPage');
+            const resetBtn = document.getElementById('bookingResetBtn');
+            const countSpan = document.getElementById('visibleBookingCount');
+            const noMatchRow = document.getElementById('noFilterMatchRow');
+            const paginationBar = document.getElementById('bookingPaginationBar');
+            const paginationInfo = document.getElementById('bookingPaginationInfo');
+            const paginationControls = document.getElementById('bookingPaginationControls');
+
+            let currentPage = 1;
+
+            function getFilteredRows() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                const st = statusFilter.value;
+                const from = dateFrom.value;
+                const to = dateTo.value;
+
+                return rows.filter(row => {
+                    const rowSearch = row.dataset.search || '';
+                    const rowStatus = row.dataset.status || '';
+                    const rowOverdue = row.dataset.overdue === '1';
+                    const rowDate = row.dataset.date || '';
+
+                    if (q && !rowSearch.includes(q)) return false;
+                    if (st === 'overdue') {
+                        if (!rowOverdue) return false;
+                    } else if (st !== 'all' && rowStatus !== st) {
+                        return false;
+                    }
+                    if (from && rowDate && rowDate < from) return false;
+                    if (to && rowDate && rowDate > to) return false;
+                    return true;
+                });
+            }
+
+            function renderTable() {
+                const filtered = getFilteredRows();
+                const perPage = parseInt(perPageSelect.value, 10) || 10;
+                const total = filtered.length;
+                const totalPages = Math.max(1, Math.ceil(total / perPage));
+
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                const startIdx = (currentPage - 1) * perPage;
+                const endIdx = Math.min(startIdx + perPage, total);
+
+                rows.forEach(r => { r.style.display = 'none'; });
+                for (let i = startIdx; i < endIdx; i++) {
+                    filtered[i].style.display = '';
+                }
+
+                countSpan.textContent = total;
+                if (noMatchRow) {
+                    noMatchRow.style.display = total === 0 ? '' : 'none';
+                }
+
+                if (total === 0) {
+                    paginationBar.style.display = 'none';
+                    return;
+                }
+
+                paginationBar.style.display = 'flex';
+                paginationInfo.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} bookings`;
+
+                paginationControls.innerHTML = '';
+
+                const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'page-btn';
+                prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+                prevBtn.disabled = currentPage === 1;
+                prevBtn.onclick = () => { currentPage--; renderTable(); };
+                paginationControls.appendChild(prevBtn);
+
+                for (let p = 1; p <= totalPages; p++) {
+                    if (totalPages > 7 && p !== 1 && p !== totalPages && Math.abs(p - currentPage) > 1) {
+                        if (p === 2 || p === totalPages - 1) {
+                            const dots = document.createElement('span');
+                            dots.textContent = '...';
+                            dots.style.padding = '0 4px';
+                            dots.style.color = '#94a3b8';
+                            paginationControls.appendChild(dots);
+                        }
+                        continue;
+                    }
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'page-btn' + (p === currentPage ? ' active' : '');
+                    btn.textContent = p;
+                    btn.onclick = () => { currentPage = p; renderTable(); };
+                    paginationControls.appendChild(btn);
+                }
+
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'page-btn';
+                nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+                nextBtn.disabled = currentPage === totalPages;
+                nextBtn.onclick = () => { currentPage++; renderTable(); };
+                paginationControls.appendChild(nextBtn);
+            }
+
+            [searchInput, statusFilter, dateFrom, dateTo, perPageSelect].forEach(el => {
+                el.addEventListener('input', () => { currentPage = 1; renderTable(); });
+                el.addEventListener('change', () => { currentPage = 1; renderTable(); });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                statusFilter.value = 'all';
+                dateFrom.value = '';
+                dateTo.value = '';
+                perPageSelect.value = '10';
+                currentPage = 1;
+                renderTable();
+            });
+
+            renderTable();
+        })();
+    </script>
 
 </body>
 

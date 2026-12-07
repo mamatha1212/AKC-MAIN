@@ -34,7 +34,7 @@ if ($use_mysql) {
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_EMULATE_PREPARES => true,
         ];
         $conn = new PDO($dsn, $db_user, $db_pass, $options);
     } catch (Throwable $e) {

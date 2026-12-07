@@ -34,7 +34,7 @@ include 'includes/header.php';
                 <span class="pr-bc-sep">›</span>
                 <span class="pr-bc-current">Polymer & Polymeric Products Testing</span>
             </nav>
-            <div class="pr-hero-label">— Discipline Category – Chemical</div>
+            <div class="pr-hero-label"><span class="pr-label-line"></span> Discipline Category – Chemical</div>
             <h1 class="pr-hero-title"><strong>Polymer & </strong> <span class="pr-blue">Polymeric Products
                     Testing</span></h1>
             <p class="pr-hero-desc">AKC provides comprehensive chemical and polymer testing services to ensure safety,
@@ -73,7 +73,7 @@ include 'includes/header.php';
 
         <!-- Left: Overview Content -->
         <div class="pr-overview-content">
-            <div class="pr-section-label">— Overview</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Overview</div>
             <h2 class="pr-section-title">Polymer & Polymeric Products <br><span class="pr-blue-italic">Testing
                     Services</span></h2>
 
@@ -91,7 +91,7 @@ include 'includes/header.php';
 
             <!-- Testing Standards Sub-Section -->
             <div class="pr-standards-sub">
-                <div class="pr-section-label"><span class="pr-label-line"></span>— Compliance Frameworks</div>
+                <div class="pr-section-label"><span class="pr-label-line"></span> Compliance Frameworks</div>
                 <h2 class="pr-section-title">Testing <span class="pr-blue-italic">Standards</span></h2>
                 <p>All polymer and polymeric product testing at AKC is performed in accordance with applicable national
                     and international testing standards. Our laboratories are equipped to test to the following
@@ -202,7 +202,7 @@ include 'includes/header.php';
 ============================== -->
 <section class="pr-tests-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span>— Product Test</div>
+        <div class="pr-section-label"><span class="pr-label-line"></span> Product Test</div>
         <h2 class="pr-section-title">Representative <span class="pr-blue-italic">Products</span></h2>
         <p class="pr-tests-desc">Our accredited test portfolio covers chemical, mechanical, and compliance verification
             for plastic and polymeric materials. Each test is performed by certified scientists using calibrated
@@ -465,7 +465,7 @@ include 'includes/header.php';
 ============================== -->
 <section class="pr-products-section">
     <div class="container">
-        <div class="pr-section-label"><span class="pr-label-line"></span> — Related Categories</div>
+        <div class="pr-section-label"><span class="pr-label-line"></span> Related Categories</div>
         <h2 class="pr-section-title">Products for <span class="pr-blue-italic">Testing</span></h2>
         <p>Explore related chemical testing categories available at AKC:</p>
 
@@ -522,7 +522,7 @@ include 'includes/header.php';
 
         <!-- Left: Expert Guidance -->
         <div class="pr-faq-left">
-            <div class="pr-section-label">— Support</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Support</div>
             <h2 class="pr-faq-title"><em>Frequently Asked<br>Questions</em></h2>
             <p class="pr-faq-sub">Find answers to the most common questions about our chemical testing and certification
                 services.</p>
@@ -641,7 +641,7 @@ include 'includes/header.php';
 <section class="pr-cta">
     <div class="container pr-cta-inner">
         <div class="pr-cta-content">
-            <div class="pr-section-label">— Get Started</div>
+            <div class="pr-section-label"><span class="pr-label-line"></span> Get Started</div>
             <h2 class="pr-cta-title">Need Plastic & Polymer <br><span class="pr-blue">Testing Services?</span></h2>
             <p class="pr-cta-desc">Our accredited laboratory team is ready to discuss your testing needs, process
                 globally recognised test results for your plastic and resin-based products.</p>
